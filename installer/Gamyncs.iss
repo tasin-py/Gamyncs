@@ -2,7 +2,7 @@
 ; Build: ISCC installer\Gamyncs.iss   (after publishing to artifacts\publish)
 
 #define AppName "Gamyncs"
-#define AppVersion "1.1.1"
+#define AppVersion "1.1.2"
 #define AppPublisher "Tasin"
 #define AppExe "Gamyncs.exe"
 #define RepoUrl "https://github.com/tasin-py/Gamyncs"

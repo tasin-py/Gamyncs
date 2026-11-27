@@ -105,7 +105,9 @@ public static class LaunchController
 
         // 3. Pick a save
         PickRow? choice = plan.Default;
-        bool showPicker = plan.Rows.Count > 1 && (game.AskBeforeLaunch || plan.Conflict);
+        // Shown even for a single save so players see which progress they start from.
+        // With no save at all (first play) there is nothing to choose, so the game just starts.
+        bool showPicker = plan.Rows.Count > 0 && (game.AskBeforeLaunch || plan.Conflict);
         if (showPicker)
         {
             var picker = new SavePickerWindow(plan);

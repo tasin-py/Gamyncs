@@ -93,12 +93,12 @@ It's lightweight. The installer is 2.2 MB and needs no admin rights. While a gam
 
 ## Install
 
-1. Download **`Gamyncs-Setup-1.1.1.exe`** from the [latest release](https://github.com/tasin-py/Gamyncs/releases/latest).
+1. Download **`Gamyncs-Setup-1.1.2.exe`** from the [latest release](https://github.com/tasin-py/Gamyncs/releases/latest).
 2. Run it. It installs for your Windows user only, so it doesn't ask for admin rights. You can choose the folder.
 3. If the .NET 10 Desktop Runtime isn't installed, the installer downloads and installs it for you (about 55 MB, once).
 4. On the last page, choose whether to launch Gamyncs, add a desktop shortcut and open this page. All three are ticked by default.
 
-Prefer no installer? Download **`Gamyncs-1.1.1-portable.zip`**, unzip it anywhere and run `Gamyncs.exe`. You need the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
+Prefer no installer? Download **`Gamyncs-1.1.2-portable.zip`**, unzip it anywhere and run `Gamyncs.exe`. You need the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 **Requirements:** Windows 10 or 11 (64-bit), and a Google account for syncing.
 
@@ -169,6 +169,23 @@ Smoke tests: `dotnet run --project tests/Gamyncs.SmokeTest`
 ## Changelog
 
 <details open>
+<summary><b>v1.1.2</b> (2026-11-28)</summary>
+
+<br>
+
+Copy this text for the release notes:
+
+```text
+Gamyncs 1.1.2
+
+- The save picker now opens even when a game has only one save, so you always see which progress you start from
+- New website with a privacy policy: https://tasin-py.github.io/Gamyncs/
+- Google sign-in is open to everyone (no more "Access blocked" screen)
+```
+
+</details>
+
+<details>
 <summary><b>v1.1.1</b> (2026-11-27)</summary>
 
 <br>
