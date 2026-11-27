@@ -1,0 +1,9 @@
+bin/
+obj/
+artifacts/
+builds/
+*.user
+.vs/
+
+# Google sign-in app ID (see docs/GOOGLE_SETUP.md); shipped with builds, not in the repo
+google-client.json

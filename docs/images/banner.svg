@@ -1,0 +1,46 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 300" width="1200" height="300" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A5BD8"/>
+      <stop offset="1" stop-color="#0848B0"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="card"><rect width="1200" height="300" rx="18"/></clipPath>
+    <style>
+      .float { animation: float 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .float2 { animation: float 6.5s ease-in-out infinite reverse; }
+      .sweep { animation: sweep 5.5s ease-in-out infinite; }
+      .pulse { animation: pulse 2.4s ease-in-out infinite; }
+      @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+      @keyframes sweep { 0% { transform: translateX(-500px) skewX(-20deg); } 60%,100% { transform: translateX(1500px) skewX(-20deg); } }
+      @keyframes pulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+    </style>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1200" height="300" fill="url(#bg)"/>
+    <rect x="0" y="0" width="1200" height="34" fill="#FFFFFF" opacity="0.08"/>
+    <circle cx="1080" cy="40" r="150" fill="#FFFFFF" opacity="0.05" class="float2"/>
+    <circle cx="980" cy="290" r="110" fill="#FFFFFF" opacity="0.05" class="float"/>
+    <g class="float">
+      <rect x="92" y="78" width="144" height="144" rx="30" fill="#FFFFFF" opacity="0.14"/>
+      <image x="108" y="94" width="112" height="112" xlink:href="data:image/png;base64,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"/>
+    </g>
+    <text x="280" y="140" font-size="68" font-weight="700" fill="#FFFFFF">Gamyncs</text>
+    <text x="283" y="184" font-size="24" fill="#DCE8FF">Your game saves, on every PC you play on.</text>
+    <text x="283" y="222" font-size="17" fill="#B9D0FA">Game launcher  &#183;  Google Drive sync  &#183;  7 autosaves + 7 manual slots</text>
+    <g transform="translate(840,108)">
+      <rect width="250" height="84" rx="12" fill="#FFFFFF" opacity="0.12"/>
+      <text x="22" y="34" font-size="15" fill="#DCE8FF">PC 1</text>
+      <text x="196" y="34" font-size="15" fill="#DCE8FF">PC 2</text>
+      <circle cx="94" cy="29" r="5" fill="#FFFFFF" class="pulse"/>
+      <circle cx="125" cy="29" r="5" fill="#FFFFFF" class="pulse" style="animation-delay:.4s"/>
+      <circle cx="156" cy="29" r="5" fill="#FFFFFF" class="pulse" style="animation-delay:.8s"/>
+      <text x="125" y="66" font-size="14" fill="#FFFFFF" text-anchor="middle">Syncing saves&#8230;</text>
+    </g>
+    <rect x="0" y="0" width="260" height="300" fill="url(#shine)" class="sweep"/>
+  </g>
+</svg>

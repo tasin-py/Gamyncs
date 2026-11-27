@@ -1,0 +1,63 @@
+<ui:XpWindow x:Class="Gamyncs.Ui.AboutWindow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Gamyncs.Ui"
+             Title="About Gamyncs" Width="520" SizeToContent="Height" ResizeMode="NoResize"
+             WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <StackPanel>
+        <!-- blue banner -->
+        <Border Background="{StaticResource XpTitle}" Padding="16,12">
+            <DockPanel>
+                <Image Source="/Assets/gamyncs.png" Width="48" Height="48" Margin="0,0,12,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Gamyncs" Foreground="White" FontFamily="{StaticResource XpTitleFont}" FontSize="22" FontWeight="Bold"/>
+                    <TextBlock x:Name="VersionText" Foreground="#DDE8FF"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <StackPanel Margin="14">
+            <TextBlock x:Name="DescText" TextWrapping="Wrap"/>
+
+            <GroupBox Header="Updates" Margin="0,12,0,0">
+                <StackPanel>
+                    <DockPanel>
+                        <Button x:Name="UpdateButton" DockPanel.Dock="Left" Content="Check for Updates" Click="Update_Click" MinWidth="140"/>
+                        <TextBlock x:Name="UpdateStatus" Margin="10,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    </DockPanel>
+                    <ProgressBar x:Name="UpdateProgress" Margin="0,8,0,0" Visibility="Collapsed" Maximum="100"/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Buy Me a Coffee" Margin="0,10,0,0">
+                <DockPanel>
+                    <Border DockPanel.Dock="Right" BorderBrush="{StaticResource XpFieldBorder}" BorderThickness="1" Background="White" Padding="4">
+                        <Image Source="/Assets/buymeacoffee-qr.png" Width="110" Height="110" RenderOptions.BitmapScalingMode="NearestNeighbor"
+                               ToolTip="Scan to open the Buy Me a Coffee page"/>
+                    </Border>
+                    <StackPanel Margin="0,0,12,0">
+                        <TextBlock TextWrapping="Wrap" Text="If Gamyncs saves your progress, you can buy me a coffee. Scan the code or click the button."/>
+                        <Button Content="Buy Me a Coffee" HorizontalAlignment="Left" Margin="0,10,0,0" MinWidth="140" Click="Coffee_Click"/>
+                    </StackPanel>
+                </DockPanel>
+            </GroupBox>
+
+            <GroupBox Header="Links" Margin="0,10,0,0">
+                <StackPanel>
+                    <DockPanel Margin="0,2">
+                        <TextBlock Text="Made by:" Width="90"/>
+                        <Button x:Name="AuthorLink" Style="{StaticResource XpLinkButton}" Click="Author_Click" HorizontalAlignment="Left"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                        <TextBlock Text="Project page:" Width="90"/>
+                        <Button x:Name="RepoLink" Style="{StaticResource XpLinkButton}" Click="Repo_Click" HorizontalAlignment="Left"/>
+                    </DockPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <TextBlock x:Name="LicenseText" Margin="0,10,0,0" Foreground="{StaticResource XpTextSoft}" TextWrapping="Wrap"/>
+
+            <Button Content="OK" IsDefault="True" IsCancel="True" HorizontalAlignment="Right" Margin="0,12,0,0" Click="Ok_Click"/>
+        </StackPanel>
+    </StackPanel>
+</ui:XpWindow>

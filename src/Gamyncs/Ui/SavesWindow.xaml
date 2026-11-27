@@ -1,0 +1,85 @@
+<ui:XpWindow x:Class="Gamyncs.Ui.SavesWindow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Gamyncs.Ui"
+             Title="Saves" Width="660" Height="440" MinWidth="560" MinHeight="360"
+             WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <DockPanel Margin="12">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <Image x:Name="GameIcon" Width="32" Height="32" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="Heading" Style="{StaticResource XpHeading}" FontSize="14"/>
+                <TextBlock x:Name="SubHeading" Foreground="{StaticResource XpTextSoft}" TextWrapping="Wrap"/>
+            </StackPanel>
+        </DockPanel>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0" LastChildFill="False">
+            <Button x:Name="UploadButton" DockPanel.Dock="Left" Content="Upload current save" Click="Upload_Click" MinWidth="140"/>
+            <Button x:Name="LoadButton" DockPanel.Dock="Left" Content="Load" Click="Load_Click" Margin="6,0,0,0"/>
+            <Button x:Name="ToManualButton" DockPanel.Dock="Left" Content="Move to manual save" Click="ToManual_Click" Margin="6,0,0,0" MinWidth="140"/>
+            <Button x:Name="RenameButton" DockPanel.Dock="Left" Content="Rename" Click="Rename_Click" Margin="6,0,0,0"/>
+            <Button x:Name="DeleteButton" DockPanel.Dock="Left" Content="Delete" Click="Delete_Click" Margin="6,0,0,0"/>
+            <Button DockPanel.Dock="Right" Content="Close" IsCancel="True" Click="Close_Click"/>
+                <Button x:Name="RefreshButton" DockPanel.Dock="Right" Content="Refresh" Click="Refresh_Click" Margin="0,0,6,0" ToolTip="Check Google Drive again and reload the list (F5)"/>
+        </DockPanel>
+
+        <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Margin="0,6,0,0" Foreground="{StaticResource XpTextSoft}"/>
+
+        <Grid DockPanel.Dock="Top" Margin="6,0,6,3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="28"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="110"/>
+                <ColumnDefinition Width="130"/>
+                <ColumnDefinition Width="70"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="#" Foreground="{StaticResource XpTextSoft}"/>
+            <TextBlock Grid.Column="1" Text="Save" Foreground="{StaticResource XpTextSoft}"/>
+            <TextBlock Grid.Column="2" Text="Device" Foreground="{StaticResource XpTextSoft}"/>
+            <TextBlock Grid.Column="3" Text="Date" Foreground="{StaticResource XpTextSoft}"/>
+            <TextBlock Grid.Column="4" Text="Size" Foreground="{StaticResource XpTextSoft}" HorizontalAlignment="Right"/>
+        </Grid>
+
+        <ListBox x:Name="Rows" SelectionChanged="Rows_SelectionChanged" MouseDoubleClick="Rows_DoubleClick"
+                 PreviewMouseRightButtonDown="Rows_RightDown">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="2,2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="28"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="130"/>
+                            <ColumnDefinition Width="70"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Number}"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <TextBlock Text="{Binding Title}" FontWeight="{Binding Weight}" TextTrimming="CharacterEllipsis"
+                                       Opacity="{Binding TextOpacity}"/>
+                            <Border Background="{StaticResource XpBadge}" CornerRadius="2" Margin="6,0,0,0" VerticalAlignment="Center"
+                                    Visibility="{Binding IsLatest, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="Latest" Style="{StaticResource XpBadgeText}"/>
+                            </Border>
+                            <TextBlock Text="{Binding CloudText}" Margin="8,0,0,0" Opacity="0.7"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="2" Text="{Binding Device}" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Grid.Column="3" Text="{Binding DateText}"/>
+                        <TextBlock Grid.Column="4" Text="{Binding SizeText}" HorizontalAlignment="Right"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+            <ListBox.ContextMenu>
+                <ContextMenu>
+                    <MenuItem x:Name="MenuLoad" Header="Load this save" Click="Load_Click" FontWeight="Bold"/>
+                    <MenuItem x:Name="MenuToManual" Header="Move to manual save" Click="ToManual_Click"/>
+                    <MenuItem x:Name="MenuUpload" Header="Upload current save here" Click="Upload_Click"/>
+                    <MenuItem x:Name="MenuRename" Header="Rename…" Click="Rename_Click"/>
+                    <Separator/>
+                    <MenuItem x:Name="MenuDelete" Header="Delete save" Click="Delete_Click"/>
+                    <Separator/>
+                    <MenuItem Header="Open save folder" Click="Folder_Click"/>
+                </ContextMenu>
+            </ListBox.ContextMenu>
+        </ListBox>
+    </DockPanel>
+</ui:XpWindow>

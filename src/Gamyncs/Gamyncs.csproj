@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>Gamyncs</AssemblyName>
+    <RootNamespace>Gamyncs</RootNamespace>
+    <ApplicationIcon>Assets\gamyncs.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Product>Gamyncs</Product>
+    <Description>Game launcher that keeps your save files in sync across your PCs.</Description>
+    <Copyright>Tasin</Copyright>
+    <!-- Lightweight: no invariant globalization data load, server GC off, tiered PGO default -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <!-- English UI only: skip the runtime's translated resource folders -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <TieredPGO>true</TieredPGO>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WinForms is only used for the tray icon; avoid global using clashes with WPF -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+    <Using Include="System.Threading" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\buymeacoffee-qr.png" />
+    <Resource Include="Assets\gamyncs.png" />
+    <Content Include="Assets\gamyncs.ico" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Google sign-in app ID. Kept out of git (.gitignore); shipped next to Gamyncs.exe. -->
+    <Content Include="google-client.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('google-client.json')" />
+  </ItemGroup>
+
+</Project>
