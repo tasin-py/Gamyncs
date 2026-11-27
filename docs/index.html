@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamyncs: cloud saves for every PC game</title>
+<meta name="description" content="Cloud saves for every PC game, even the ones that never had them. Your progress syncs through your Google Drive to any PC.">
+<link rel="icon" href="images/icon.png">
+<style>
+  :root { --bg:#0b0d12; --card:#141821; --text:#e8ebf2; --muted:#9aa3b5; --accent:#0A5BD8; --line:#232937; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width:880px; margin:0 auto; padding:48px 24px 64px; }
+  header { display:flex; align-items:center; gap:14px; }
+  header img { width:56px; height:56px; }
+  h1 { font-size:2.2rem; margin:0; }
+  .lead { font-size:1.25rem; color:var(--text); margin:24px 0 8px; }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:40px; }
+  a.btn { display:inline-block; padding:12px 22px; border-radius:999px; text-decoration:none; font-weight:600; }
+  a.primary { background:var(--accent); color:#fff; }
+  a.ghost { border:1px solid var(--line); color:var(--text); }
+  img.shot { width:100%; border-radius:12px; border:1px solid var(--line); }
+  ul.features { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:40px 0; }
+  ul.features li { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; color:var(--muted); }
+  ul.features b { color:var(--text); display:block; margin-bottom:4px; }
+  footer { border-top:1px solid var(--line); padding-top:20px; color:var(--muted); font-size:.9rem; display:flex; flex-wrap:wrap; gap:18px; }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="images/icon.png" alt="">
+    <h1>Gamyncs</h1>
+  </header>
+  <p class="lead">Cloud saves for every PC game, even the ones that never had them.</p>
+  <p class="sub">A small, free Windows game launcher. Your progress syncs through your own Google Drive, so you can carry on from the same save on any PC.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/tasin-py/Gamyncs/releases/latest">Download for Windows</a>
+    <a class="btn ghost" href="https://github.com/tasin-py/Gamyncs">Source code on GitHub</a>
+  </div>
+  <img class="shot" src="images/01-main.png" alt="The Gamyncs library window">
+  <ul class="features">
+    <li><b>Any game</b>Point Gamyncs at a game and its save folder. It works with games that have no cloud saves of their own.</li>
+    <li><b>Your own Google Drive</b>Saves go to your Drive. There is no Gamyncs server, and nobody else sees your files.</li>
+    <li><b>Autosaves and manual saves</b>Every time you quit, a new autosave is stored. Keep your own named saves too, and load any of them.</li>
+    <li><b>Lightweight</b>A 2.2 MB installer with no admin rights needed. It uses no CPU while you play.</li>
+  </ul>
+  <footer>
+    <span>&copy; 2026 Tasin. MIT License.</span>
+    <a href="privacy.html">Privacy policy</a>
+    <a href="https://github.com/tasin-py">GitHub</a>
+    <a href="https://www.supportkori.com/tasinpy">Buy Me a Coffee</a>
+  </footer>
+</main>
+</body>
+</html>
