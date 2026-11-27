@@ -39,6 +39,10 @@
             </StackPanel>
         </GroupBox>
 
+        <GroupBox Header="Updates" Margin="0,10,0,0">
+            <ui:UpdatePanel/>
+        </GroupBox>
+
         <GroupBox Header="Storage" Margin="0,10,0,0">
             <StackPanel>
                 <TextBlock TextWrapping="Wrap" Text="Gamyncs keeps its save copies, safety copies and settings here:"/>

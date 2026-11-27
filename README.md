@@ -51,7 +51,7 @@ It's lightweight. The installer is 2.2 MB and needs no admin rights. While a gam
 - **Tray and startup.** Starts with Windows and closing the window keeps it in the tray (both on by default, both can be turned off). In the tray it only retries uploads that failed, for example while you were offline.
 - **Your name on saves.** Choose the name shown next to every save you make from this PC.
 - **Offline works.** Without a connection, saves stay on the PC and upload later.
-- **One-click updates** from the About window, plus a classic flat Windows XP blue look.
+- **One-click updates** from Settings or the About window, plus a classic flat Windows XP blue look.
 
 ## Screenshots
 
@@ -71,7 +71,7 @@ It's lightweight. The installer is 2.2 MB and needs no admin rights. While a gam
     <td align="center"><img src="docs/images/07-manual.png" alt="Manual saves window" width="420"><br><sub>7 manual slots, named the way you like</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/images/04-settings.png" alt="Settings window" width="340"><br><sub>Settings: your name on saves, startup, tray, countdown</sub></td>
+    <td align="center"><img src="docs/images/04-settings.png" alt="Settings window" width="340"><br><sub>Settings: your name on saves, startup, tray, countdown, updates</sub></td>
     <td align="center"><img src="docs/images/05-about.png" alt="About window with update check and Buy Me a Coffee" width="380"><br><sub>About: one-click updates and Buy Me a Coffee</sub></td>
   </tr>
   <tr>
@@ -81,12 +81,12 @@ It's lightweight. The installer is 2.2 MB and needs no admin rights. While a gam
 
 ## Install
 
-1. Download **`Gamyncs-Setup-1.0.1.exe`** from the [latest release](https://github.com/tasin-py/Gamyncs/releases/latest).
+1. Download **`Gamyncs-Setup-1.0.2.exe`** from the [latest release](https://github.com/tasin-py/Gamyncs/releases/latest).
 2. Run it. It installs for your Windows user only, so it doesn't ask for admin rights. You can choose the folder.
 3. If the .NET 10 Desktop Runtime isn't installed, the installer downloads and installs it for you (about 55 MB, once).
 4. On the last page, choose whether to launch Gamyncs, add a desktop shortcut and open this page. All three are ticked by default.
 
-Prefer no installer? Download **`Gamyncs-1.0.1-portable.zip`**, unzip it anywhere and run `Gamyncs.exe`. You need the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
+Prefer no installer? Download **`Gamyncs-1.0.2-portable.zip`**, unzip it anywhere and run `Gamyncs.exe`. You need the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 **Requirements:** Windows 10 or 11 (64-bit), and a Google account for syncing.
 
@@ -155,6 +155,22 @@ Smoke tests: `dotnet run --project tests/Gamyncs.SmokeTest`
 ## Changelog
 
 <details open>
+<summary><b>v1.0.2</b> (2026-11-27)</summary>
+
+<br>
+
+Copy this text for the release notes:
+
+```text
+Gamyncs 1.0.2
+
+- Check for Updates is now in Settings too (same one-click update as in About)
+- A small loading bar shows while Gamyncs checks for updates
+```
+
+</details>
+
+<details>
 <summary><b>v1.0.1</b> (2026-11-27)</summary>
 
 <br>
