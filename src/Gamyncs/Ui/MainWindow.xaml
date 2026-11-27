@@ -1,4 +1,4 @@
-<ui:XpWindow x:Class="Gamyncs.Ui.MainWindow"
+﻿<ui:XpWindow x:Class="Gamyncs.Ui.MainWindow"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="clr-namespace:Gamyncs.Ui"
@@ -46,6 +46,8 @@
         </ToolTip>
 
         <!-- ===== views ===== -->
+        <!-- game size (View menu, or Ctrl + mouse wheel); replaced from code -->
+        <ScaleTransform x:Key="TileScale" ScaleX="1" ScaleY="1"/>
         <ItemsPanelTemplate x:Key="WrapPanelTemplate">
             <WrapPanel Margin="8"/>
         </ItemsPanelTemplate>
@@ -54,15 +56,18 @@
         </ItemsPanelTemplate>
 
         <Style x:Key="TilesItem" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="LayoutTransform" Value="{DynamicResource TileScale}"/>
             <Setter Property="Width" Value="230"/>
             <Setter Property="Margin" Value="4"/>
             <Setter Property="Padding" Value="6"/>
         </Style>
         <Style x:Key="ListItem" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="LayoutTransform" Value="{DynamicResource TileScale}"/>
             <Setter Property="Margin" Value="0,0,0,1"/>
             <Setter Property="Padding" Value="6,3"/>
         </Style>
         <Style x:Key="IconsItem" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="LayoutTransform" Value="{DynamicResource TileScale}"/>
             <Setter Property="Width" Value="104"/>
             <Setter Property="Margin" Value="4"/>
             <Setter Property="Padding" Value="4,6"/>
@@ -251,7 +256,7 @@
             <ListBox x:Name="GamesList" BorderThickness="0" Background="{DynamicResource XpLibrary}"
                      SelectionChanged="Games_SelectionChanged"
                      MouseDoubleClick="Games_DoubleClick" PreviewMouseRightButtonDown="Games_RightDown"
-                     PreviewMouseLeftButtonDown="Games_LeftDown" PreviewMouseMove="Games_MouseMove"
+                     PreviewMouseLeftButtonDown="Games_LeftDown" PreviewMouseWheel="Games_PreviewMouseWheel" PreviewMouseMove="Games_MouseMove"
                      AllowDrop="True" DragOver="Games_DragOver" Drop="Games_Drop" DragLeave="Games_DragLeave"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                      ItemsPanel="{StaticResource WrapPanelTemplate}"

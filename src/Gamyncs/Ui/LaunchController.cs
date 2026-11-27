@@ -171,7 +171,7 @@ public static class LaunchController
             localRow = new PickRow
             {
                 Source = "This PC (current files)", Device = cfg.DeviceName, Size = size,
-                WhenUtc = LatestWrite(game.SaveDir),
+                WhenUtc = SaveArchiver.LatestWriteUtc(game.SaveDir),
             };
             rows.Add(localRow);
         }
@@ -194,16 +194,6 @@ public static class LaunchController
         PickRow? def = rows.FirstOrDefault();
 
         return new LaunchPlan { Game = game, Rows = rows, Default = def, Conflict = conflict, Offline = offline, LocalHash = localHash };
-    }
-
-    private static DateTime LatestWrite(string dir)
-    {
-        try
-        {
-            return Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories)
-                .Select(File.GetLastWriteTimeUtc).DefaultIfEmpty(DateTime.UtcNow).Max();
-        }
-        catch { return DateTime.UtcNow; }
     }
 
     /// <summary>Makes the live save folder match the choice. Unsaved local progress is kept as an autosave first.</summary>

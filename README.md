@@ -50,9 +50,10 @@ It's lightweight. The installer is 2.2 MB and needs no admin rights. While a gam
 - **Shortcuts.** Desktop and Start menu shortcuts for each game, with the game's own icon, run the sync-and-play flow without opening the main window.
 - **Tray and startup.** Starts with Windows and closing the window keeps it in the tray (both on by default, both can be turned off). In the tray it only retries uploads that failed, for example while you were offline.
 - **Your name on saves.** Choose the name shown next to every save you make from this PC.
+- **Played without Gamyncs? Press Sync.** If you started a game from Steam or its own icon, *Sync now* (or *Refresh*) saves the new progress as an autosave and uploads it.
 - **Offline works.** Without a connection, saves stay on the PC and upload later.
 - **Themes.** Classic XP blue, Minimal light, Minimal dark, Pitch black and Midnight blue. Pick one in Settings and it changes straight away.
-- **Your library, your way.** Show games as a list, tiles, icons with names, or icons only (hover an icon for its details). Sort by name, last played or last synced, or drag games into your own order.
+- **Your library, your way.** Show games as a list, tiles, icons with names, or icons only (hover an icon for its details), in four sizes. Sort by name, last played or last synced, or drag games into your own order.
 - **Quick actions.** Select a game and Play, Edit, Delete and Refresh appear on the toolbar. Click empty space or press Esc to deselect.
 - **Paths at a glance.** In Details, hover the game or save path to see the full location; double-click to open it.
 - **One-click updates** from Settings or the About window.
@@ -92,12 +93,12 @@ It's lightweight. The installer is 2.2 MB and needs no admin rights. While a gam
 
 ## Install
 
-1. Download **`Gamyncs-Setup-1.1.0.exe`** from the [latest release](https://github.com/tasin-py/Gamyncs/releases/latest).
+1. Download **`Gamyncs-Setup-1.1.1.exe`** from the [latest release](https://github.com/tasin-py/Gamyncs/releases/latest).
 2. Run it. It installs for your Windows user only, so it doesn't ask for admin rights. You can choose the folder.
 3. If the .NET 10 Desktop Runtime isn't installed, the installer downloads and installs it for you (about 55 MB, once).
 4. On the last page, choose whether to launch Gamyncs, add a desktop shortcut and open this page. All three are ticked by default.
 
-Prefer no installer? Download **`Gamyncs-1.1.0-portable.zip`**, unzip it anywhere and run `Gamyncs.exe`. You need the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
+Prefer no installer? Download **`Gamyncs-1.1.1-portable.zip`**, unzip it anywhere and run `Gamyncs.exe`. You need the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 **Requirements:** Windows 10 or 11 (64-bit), and a Google account for syncing.
 
@@ -112,9 +113,9 @@ Prefer no installer? Download **`Gamyncs-1.1.0-portable.zip`**, unzip it anywher
 
 Tips:
 
-- **Autosaves / Manual saves** (toolbar) show every stored save. *Refresh* (or F5) checks Google Drive again.
+- **Autosaves / Manual saves** (toolbar) show every stored save. *Refresh* (or F5) saves any new progress of the selected game and fetches its latest saves from Google Drive. *Sync now* does that for every game.
 - Right-click a game for its menu: change icon, shortcuts, open the save folder, edit or remove.
-- **Sort** and **View** (top right) change the order and the layout. Drag a game to put it where you want; the order is remembered.
+- **Sort** and **View** (top right) change the order and the layout. Drag a game to put it where you want; the order is remembered. Ctrl + mouse wheel changes the size of the games.
 - Keys: **Esc** deselects, **Delete** removes the selected game, **F5** refreshes, **Enter** plays.
 - *Settings* has the theme, your name on saves, Start with Windows, Close to tray, the save picker and its countdown.
 - To quit completely, right-click the tray icon and choose **Exit**.
@@ -168,6 +169,25 @@ Smoke tests: `dotnet run --project tests/Gamyncs.SmokeTest`
 ## Changelog
 
 <details open>
+<summary><b>v1.1.1</b> (2026-11-27)</summary>
+
+<br>
+
+Copy this text for the release notes:
+
+```text
+Gamyncs 1.1.1
+
+- Sync now and Refresh save progress from games you played outside Gamyncs (Steam, a desktop icon...) as an autosave and upload it
+- That autosave is dated when the game last wrote its save, so older progress never looks newer than it is
+- Refresh fetches the selected game's latest saves from Google Drive, so "Last save" under the title updates
+- Game size in the View menu: small, medium, large or extra large (or Ctrl + mouse wheel)
+- Renaming this PC in Settings now also renames it on the saves it made, on all your PCs
+```
+
+</details>
+
+<details>
 <summary><b>v1.1.0</b> (2026-11-27)</summary>
 
 <br>

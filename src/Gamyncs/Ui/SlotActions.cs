@@ -100,6 +100,29 @@ public static class SlotActions
         }
     }
 
+    /// <summary>
+    /// Stores changed save folders as autosaves (see SlotService.CaptureIfChanged). Hashing runs in the
+    /// background; settings are written on the caller's thread. Returns the games that got a new autosave.
+    /// </summary>
+    public static async Task<List<GameEntry>> CaptureChangedAsync(IEnumerable<GameEntry> games)
+    {
+        var cfg = Config.Current;
+        var saved = new List<GameEntry>();
+        foreach (var g in games.ToList())
+        {
+            cfg.LastSyncedHash.TryGetValue(g.Id, out var baseHash);
+            try
+            {
+                var (hash, slot) = await Task.Run(() => SlotService.CaptureIfChanged(g, baseHash));
+                if (hash != "" && hash != baseHash) cfg.LastSyncedHash[g.Id] = hash;
+                if (slot != null) saved.Add(g);
+            }
+            catch (Exception ex) { Log.Write($"[{g.Name}] save on sync failed: {ex.Message}"); }
+        }
+        Config.Save();
+        return saved;
+    }
+
     public static void BackgroundSync(string gameId)
     {
         if (!Sync.Enabled) return;

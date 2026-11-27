@@ -40,6 +40,17 @@ public static class SaveArchiver
         return (size, count);
     }
 
+    /// <summary>When the game last wrote any file in the folder (now if it can't be read).</summary>
+    public static DateTime LatestWriteUtc(string dir)
+    {
+        try
+        {
+            return Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories)
+                .Select(File.GetLastWriteTimeUtc).DefaultIfEmpty(DateTime.UtcNow).Max();
+        }
+        catch { return DateTime.UtcNow; }
+    }
+
     /// <summary>Zips the save folder into <paramref name="zipPath"/>.</summary>
     public static void Zip(string dir, string zipPath)
     {

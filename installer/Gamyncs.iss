@@ -1,8 +1,8 @@
-; Gamyncs installer (Inno Setup 6)
+﻿; Gamyncs installer (Inno Setup 6)
 ; Build: ISCC installer\Gamyncs.iss   (after publishing to artifacts\publish)
 
 #define AppName "Gamyncs"
-#define AppVersion "1.1.0"
+#define AppVersion "1.1.1"
 #define AppPublisher "Tasin"
 #define AppExe "Gamyncs.exe"
 #define RepoUrl "https://github.com/tasin-py/Gamyncs"

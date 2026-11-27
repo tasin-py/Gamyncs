@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -10,7 +10,7 @@
     <AssemblyName>Gamyncs</AssemblyName>
     <RootNamespace>Gamyncs</RootNamespace>
     <ApplicationIcon>Assets\gamyncs.ico</ApplicationIcon>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Product>Gamyncs</Product>
     <Description>Game launcher that keeps your save files in sync across your PCs.</Description>
     <Copyright>Tasin</Copyright>

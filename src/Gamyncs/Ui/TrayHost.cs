@@ -24,6 +24,7 @@ public sealed class TrayHost : IDisposable
         menu.Items.Add("Sync now", null, async (_, _) =>
         {
             if (!Sync.Enabled) { open(); return; } // signed out: open Gamyncs, where "Sign in with Google" is
+            await SlotActions.CaptureChangedAsync(Config.Current.Games); // progress from playing outside Gamyncs
             await PushPendingAsync(showResult: true);
         });
         menu.Items.Add(new WinForms.ToolStripSeparator());

@@ -56,7 +56,7 @@ public partial class MainWindow : XpWindow
                 : !g.HasSaveDir ? "Save folder not set"
                 : latest == null ? "No saves yet"
                 : $"Last save: {Fmt.Date(latest.CreatedUtc)}";
-            string status2 = !g.IsLocated ? "Double-click to locate it" : latest == null ? "" : pending > 0 && Sync.Enabled ? $"{pending} waiting to upload" : $"on {latest.DeviceName}";
+            string status2 = !g.IsLocated ? "Double-click to locate it" : latest == null ? "" : pending > 0 && Sync.Enabled ? $"{pending} waiting to upload" : $"on {DeviceLabel(latest)}";
             return new GameTile
             {
                 Game = g,
@@ -83,6 +83,10 @@ public partial class MainWindow : XpWindow
         UpdateAccount();
         UpdateSelection();
     }
+
+    /// <summary>This PC's saves always show its current name (even ones made before a rename).</summary>
+    private static string DeviceLabel(SaveSlot s) =>
+        s.DeviceId == Config.Current.DeviceId ? Config.Current.DeviceName : s.DeviceName;
 
     private static int ManualIndex(string id)
     {
@@ -147,7 +151,8 @@ public partial class MainWindow : XpWindow
 
     private int _syncs;
 
-    private async Task SyncLibraryAsync(bool quiet)
+    /// <param name="pull">Games whose save lists to fetch from the cloud too (saves made on other PCs).</param>
+    private async Task SyncLibraryAsync(bool quiet, IEnumerable<string>? pull = null)
     {
         if (!Sync.Enabled) return;
         StatusLeft.Text = "Syncing…";
@@ -157,6 +162,7 @@ public partial class MainWindow : XpWindow
         {
             await Sync.SyncLibraryAsync();
             await Sync.PushPendingAsync();
+            if (pull != null) await Sync.SyncGamesAsync(pull);
         }
         catch (Exception ex)
         {
@@ -285,20 +291,21 @@ public partial class MainWindow : XpWindow
 
     private void ShowDropMarker(ListBoxItem item, bool after, Canvas canvas)
     {
-        var p = item.TranslatePoint(new Point(0, 0), canvas);
+        // Bounds on the canvas, so the marker also fits games shown smaller or larger.
+        var b = item.TransformToVisual(canvas).TransformBounds(new Rect(item.RenderSize));
         if (IsListView)
         {
-            DropMarker.Width = item.ActualWidth;
+            DropMarker.Width = b.Width;
             DropMarker.Height = 3;
-            Canvas.SetLeft(DropMarker, p.X);
-            Canvas.SetTop(DropMarker, p.Y + (after ? item.ActualHeight : 0) - 1.5);
+            Canvas.SetLeft(DropMarker, b.X);
+            Canvas.SetTop(DropMarker, (after ? b.Bottom : b.Top) - 1.5);
         }
         else
         {
             DropMarker.Width = 3;
-            DropMarker.Height = item.ActualHeight;
-            Canvas.SetLeft(DropMarker, p.X + (after ? item.ActualWidth + 2 : -5));
-            Canvas.SetTop(DropMarker, p.Y);
+            DropMarker.Height = b.Height;
+            Canvas.SetLeft(DropMarker, after ? b.Right + 2 : b.Left - 5);
+            Canvas.SetTop(DropMarker, b.Top);
         }
         DropMarker.Visibility = Visibility.Visible;
     }
@@ -335,14 +342,23 @@ public partial class MainWindow : XpWindow
 
     // ---------------- sort and view menus ----------------
 
-    private void ShowMenu(Button anchor, IEnumerable<(string Id, string Text)> options, string current, Action<string> pick)
+    private sealed record MenuGroup(IEnumerable<(string Id, string Text)> Options, string Current, Action<string> Pick);
+
+    private void ShowMenu(Button anchor, IEnumerable<(string Id, string Text)> options, string current, Action<string> pick) =>
+        ShowMenu(anchor, new MenuGroup(options, current, pick));
+
+    private void ShowMenu(Button anchor, params MenuGroup[] groups)
     {
         var menu = new ContextMenu { PlacementTarget = anchor, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
-        foreach (var (id, text) in options)
+        foreach (var grp in groups)
         {
-            var mi = new MenuItem { Header = text, IsChecked = id == current };
-            mi.Click += (_, _) => pick(id);
-            menu.Items.Add(mi);
+            if (menu.Items.Count > 0) menu.Items.Add(new Separator());
+            foreach (var (id, text) in grp.Options)
+            {
+                var mi = new MenuItem { Header = text, IsChecked = id == grp.Current };
+                mi.Click += (_, _) => grp.Pick(id);
+                menu.Items.Add(mi);
+            }
         }
         menu.IsOpen = true;
     }
@@ -365,19 +381,56 @@ public partial class MainWindow : XpWindow
             Refresh();
         });
 
+    private static readonly (string Id, string Text, double Scale)[] TileSizes =
+    {
+        ("Small", "Small", 0.8),
+        ("Medium", "Medium", 1.0),
+        ("Large", "Large", 1.3),
+        ("Huge", "Extra large", 1.6),
+    };
+
     private void View_Click(object sender, RoutedEventArgs e) =>
-        ShowMenu(ViewButton, new[]
-        {
-            ("List", "List"),
-            ("Tiles", "Tiles (icon, name and details)"),
-            ("Icons", "Icons with names"),
-            ("IconsOnly", "Icons only"),
-        }, Config.Current.ViewMode, id =>
-        {
-            Config.Current.ViewMode = id;
-            Config.Save();
-            ApplyView();
-        });
+        ShowMenu(ViewButton,
+            new MenuGroup(new[]
+            {
+                ("List", "List"),
+                ("Tiles", "Tiles (icon, name and details)"),
+                ("Icons", "Icons with names"),
+                ("IconsOnly", "Icons only"),
+            }, Config.Current.ViewMode, id =>
+            {
+                Config.Current.ViewMode = id;
+                Config.Save();
+                ApplyView();
+            }),
+            new MenuGroup(TileSizes.Select(t => (t.Id, t.Text + " size")), Config.Current.TileSize, SetTileSize));
+
+    private void SetTileSize(string id)
+    {
+        Config.Current.TileSize = id;
+        Config.Save();
+        ApplyTileSize();
+    }
+
+    private void ApplyTileSize()
+    {
+        var scale = TileSizes.FirstOrDefault(t => t.Id == Config.Current.TileSize).Scale;
+        if (scale <= 0) scale = 1;
+        var t = new ScaleTransform(scale, scale);
+        t.Freeze();
+        Resources["TileScale"] = t;
+    }
+
+    /// <summary>Ctrl + mouse wheel over the games changes their size.</summary>
+    private void Games_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        if ((Keyboard.Modifiers & ModifierKeys.Control) == 0) return;
+        e.Handled = true;
+        int i = Array.FindIndex(TileSizes, t => t.Id == Config.Current.TileSize);
+        if (i < 0) i = 1;
+        i = Math.Clamp(i + (e.Delta > 0 ? 1 : -1), 0, TileSizes.Length - 1);
+        if (TileSizes[i].Id != Config.Current.TileSize) SetTileSize(TileSizes[i].Id);
+    }
 
     private void ApplyView()
     {
@@ -391,6 +444,7 @@ public partial class MainWindow : XpWindow
         GamesList.ItemsPanel = (ItemsPanelTemplate)FindResource(panel);
         GamesList.ItemContainerStyle = (Style)FindResource(item);
         GamesList.ItemTemplate = (DataTemplate)FindResource(template);
+        ApplyTileSize();
     }
 
     // ---------------- details paths ----------------
@@ -416,10 +470,33 @@ public partial class MainWindow : XpWindow
         SlotActions.OpenSaveFolder(this, g);
     }
 
+    /// <summary>
+    /// Refresh (F5): saves new progress of the selected game (or all games), re-reads what's on this PC
+    /// and fetches the latest saves from the cloud.
+    /// </summary>
     private async void RefreshGame_Click(object sender, RoutedEventArgs e)
     {
-        Refresh(); // re-reads which games are installed and their saves on this PC
-        if (Sync.Enabled) await SyncLibraryAsync(quiet: false);
+        var games = Selected is { } g ? new List<GameEntry> { g } : Config.Current.Games.ToList();
+        await SaveAndSyncAsync(games);
+    }
+
+    private bool _saving;
+
+    private async Task SaveAndSyncAsync(List<GameEntry> games)
+    {
+        if (_saving) return;
+        _saving = true;
+        try
+        {
+            StatusLeft.Text = "Checking for new progress...";
+            var saved = await SlotActions.CaptureChangedAsync(games);
+            Refresh();
+            await SyncLibraryAsync(quiet: false, pull: games.Select(x => x.Id));
+            if (saved.Count > 0)
+                StatusLeft.Text = "New progress saved: " + string.Join(", ", saved.Select(x => x.Name)) +
+                                  (Sync.Enabled && Sync.PendingCount() == 0 ? " (in the cloud)" : " (on this PC)");
+        }
+        finally { _saving = false; }
     }
 
     private void Add_Click(object sender, RoutedEventArgs e)
@@ -600,7 +677,8 @@ public partial class MainWindow : XpWindow
     {
         if (!Sync.Enabled)
         {
-            // Lead straight into sign-in instead of a dead end; signing in syncs right away.
+            // Keep new progress on this PC (it uploads after sign-in), then lead into sign-in instead of a dead end.
+            await SaveAndSyncAsync(Config.Current.Games.ToList());
             if (XpDialog.Confirm(this, "Sync",
                     "Sign in with Google to sync your saves between your PCs.\n\n" +
                     "Your browser opens. Pick your account and allow access, and Gamyncs continues by itself.",
@@ -608,12 +686,18 @@ public partial class MainWindow : XpWindow
                 await SignInAsync();
             return;
         }
-        await SyncLibraryAsync(quiet: false);
+        await SaveAndSyncAsync(Config.Current.Games.ToList());
     }
 
     private void Settings_Click(object sender, RoutedEventArgs e)
     {
-        new SettingsWindow { Owner = this }.ShowDialog();
+        var nameWas = Config.Current.DeviceName;
+        if (new SettingsWindow { Owner = this }.ShowDialog() == true && Config.Current.DeviceName != nameWas)
+        {
+            // Show the new PC name on this PC's saves, here and (after the upload) on your other PCs.
+            SlotService.RenameDevice(Config.Current.DeviceId, Config.Current.DeviceName);
+            _ = SyncLibraryAsync(quiet: true);
+        }
         Refresh();
     }
 

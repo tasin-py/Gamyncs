@@ -39,7 +39,8 @@ public static class SlotService
     public static bool HasLocalZip(string gameId, SaveSlot s) => File.Exists(AppPaths.SlotZip(gameId, s.Id));
 
     /// <summary>Zips the current save folder into a new slot.</summary>
-    public static SaveSlot Capture(GameEntry game, SlotKind kind, string label = "", string? replaceManualId = null)
+    public static SaveSlot Capture(GameEntry game, SlotKind kind, string label = "", string? replaceManualId = null,
+        DateTime? createdUtc = null)
     {
         if (!Directory.Exists(game.SaveDir) || !Directory.EnumerateFileSystemEntries(game.SaveDir).Any())
             throw new InvalidOperationException("The save folder is empty or missing, so there is nothing to save.");
@@ -55,6 +56,7 @@ public static class SlotService
         var slot = new SaveSlot
         {
             Kind = kind,
+            CreatedUtc = createdUtc ?? DateTime.UtcNow,
             DeviceId = cfg.DeviceId,
             DeviceName = cfg.DeviceName,
             Label = label,
@@ -68,6 +70,37 @@ public static class SlotService
         Save(m);
         Log.Write($"[{game.Name}] new {kind} save {slot.Id} ({Fmt.Size(slot.SizeBytes)})");
         return slot;
+    }
+
+    /// <summary>
+    /// For "Sync now" and "Refresh": stores the save folder as an autosave when it changed since the last sync,
+    /// so progress from playing a game outside Gamyncs (Steam, a desktop icon...) reaches the cloud too.
+    /// The autosave is dated when the game last wrote its files, so older progress never looks newer than it is.
+    /// Returns the folder's fingerprint (for LastSyncedHash) and the new slot, if one was made.
+    /// </summary>
+    public static (string Hash, SaveSlot? Slot) CaptureIfChanged(GameEntry game, string? baseHash)
+    {
+        if (!game.IsLocated || !game.HasSaveDir || GameProcess.IsRunning(game)) return ("", null);
+        var hash = SaveArchiver.HashFolder(game.SaveDir);
+        if (hash == "" || hash == baseHash) return (hash, null);
+        if (Load(game.Id).Slots.Any(s => s.Hash == hash)) return (hash, null); // already stored
+        var slot = Capture(game, SlotKind.Auto, "Saved by Sync", createdUtc: SaveArchiver.LatestWriteUtc(game.SaveDir));
+        return (hash, slot);
+    }
+
+    /// <summary>After this PC is renamed: shows the new name on its saves (on every PC, once synced).</summary>
+    public static void RenameDevice(string deviceId, string name)
+    {
+        foreach (var g in Config.Current.Games)
+        {
+            var m = Load(g.Id);
+            var mine = m.Slots.Where(s => s.DeviceId == deviceId && s.DeviceName != name).ToList();
+            bool lockMine = m.Lock != null && m.Lock.DeviceId == deviceId && m.Lock.DeviceName != name;
+            if (mine.Count == 0 && !lockMine) continue;
+            foreach (var s in mine) s.DeviceName = name;
+            if (lockMine) m.Lock!.DeviceName = name;
+            Save(m);
+        }
     }
 
     /// <summary>Keeps only the newest 7 autosaves; the oldest are removed.</summary>

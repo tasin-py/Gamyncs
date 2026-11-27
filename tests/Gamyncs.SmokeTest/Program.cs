@@ -180,7 +180,7 @@ try
     // a) another PC made v2 (newer), this PC still on v1  -> pick the autosave
     Write(game2.SaveDir, "s.sav", "v2");
     var v2 = SlotService.Capture(game2, SlotKind.Auto);
-    var v2m = SlotService.Load(game2.Id); v2m.Slots.First(s => s.Id == v2.Id).DeviceName = "Laptop"; SlotService.Save(v2m);
+    var v2m = SlotService.Load(game2.Id); v2m.Slots.First(s => s.Id == v2.Id).DeviceName = "Laptop"; v2m.Slots.First(s => s.Id == v2.Id).DeviceId = "laptop-id"; SlotService.Save(v2m);
     Write(game2.SaveDir, "s.sav", "v1"); // this PC's files are still v1
     var plan = await LaunchController.BuildPlanAsync(game2);
     Check("cloud newer -> picks latest autosave", plan.Default?.Slot?.Id == v2.Id && !plan.Conflict,
@@ -208,6 +208,29 @@ try
     plan = await LaunchController.BuildPlanAsync(game2);
     Check("in sync -> current files not listed twice", plan.Rows.All(r => r.Slot != null) && !plan.Conflict);
     Check("in sync -> default is the matching autosave", plan.Default?.Slot?.Hash == v4.Hash);
+
+    // ---- Sync now / Refresh: progress from playing outside Gamyncs ----
+    Directory.CreateDirectory(Path.GetDirectoryName(game2.ExePath)!);
+    if (!File.Exists(game2.ExePath)) File.WriteAllText(game2.ExePath, ""); // "installed" on this PC
+    var (hSame, none) = SlotService.CaptureIfChanged(game2, Config.Current.LastSyncedHash[game2.Id]);
+    Check("sync: unchanged folder is not saved again", none == null && hSame == v4.Hash);
+    Write(game2.SaveDir, "s.sav", "v5-played-outside");
+    var played = DateTime.UtcNow.AddHours(-3);
+    File.SetLastWriteTimeUtc(Path.Combine(game2.SaveDir, "s.sav"), played);
+    var (h5, s5) = SlotService.CaptureIfChanged(game2, Config.Current.LastSyncedHash[game2.Id]);
+    Check("sync: changed folder becomes an autosave", s5 != null && s5.Hash == h5 && s5.Kind == SlotKind.Auto);
+    Check("sync: autosave dated when the game wrote it", s5 != null && Math.Abs((s5.CreatedUtc - played).TotalSeconds) < 2,
+        $"{s5?.CreatedUtc:o} vs {played:o}");
+    var (_, again) = SlotService.CaptureIfChanged(game2, v4.Hash);
+    Check("sync: already stored folder is not duplicated", again == null);
+
+    // ---- renaming this PC ----
+    SlotService.RenameDevice(Config.Current.DeviceId, "New PC name");
+    var renamed = SlotService.Load(game2.Id);
+    Check("rename PC: this PC's saves show the new name",
+        renamed.Slots.Where(s => s.DeviceId == Config.Current.DeviceId).All(s => s.DeviceName == "New PC name"));
+    Check("rename PC: other PCs' saves keep their name", renamed.Slots.Any(s => s.DeviceName == "Laptop"));
+    Check("rename PC: marked for upload", renamed.Dirty);
 
     // ---- name guessing ----
     var notepad = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "notepad.exe");

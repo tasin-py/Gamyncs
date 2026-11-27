@@ -124,6 +124,9 @@ public sealed class AppConfig
     /// <summary>Library view: Tiles (icon, name and status), List, Icons (icon with name) or IconsOnly.</summary>
     public string ViewMode { get; set; } = "Tiles";
 
+    /// <summary>Size of the games in the library: Small, Medium, Large or Huge.</summary>
+    public string TileSize { get; set; } = "Medium";
+
     /// <summary>Colour theme: Classic, Light, Dark, Black or Midnight.</summary>
     public string Theme { get; set; } = "Classic";
 

@@ -278,6 +278,14 @@ public static class Sync
         return synced;
     }
 
+    /// <summary>Syncs every game's save list both ways (also picks up saves made on other PCs).</summary>
+    public static async Task SyncGamesAsync(IEnumerable<string> gameIds, CancellationToken ct = default)
+    {
+        if (!Enabled) return;
+        foreach (var id in gameIds.ToList())
+            if (Config.Game(id) != null) await SyncGameAsync(id, ct);
+    }
+
     public static int PendingCount() =>
         Config.Current.Games.Sum(g => SlotService.Load(g.Id).Slots.Count(s => s.CloudFileId == null));
 }
