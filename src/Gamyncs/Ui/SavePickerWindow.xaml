@@ -10,18 +10,18 @@
             <Image x:Name="GameIcon" Width="32" Height="32" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality"/>
             <StackPanel VerticalAlignment="Center">
                 <TextBlock x:Name="GameName" Style="{StaticResource XpHeading}" FontSize="14"/>
-                <TextBlock Text="Choose the save to play with" Foreground="{StaticResource XpTextSoft}"/>
+                <TextBlock Text="Choose the save to play with" Foreground="{DynamicResource XpTextSoft}"/>
             </StackPanel>
         </DockPanel>
 
-        <Border x:Name="ConflictBar" DockPanel.Dock="Top" Background="{StaticResource XpWarnBack}" BorderBrush="#C9B35A"
+        <Border x:Name="ConflictBar" TextElement.Foreground="{DynamicResource XpWarnText}" DockPanel.Dock="Top" Background="{DynamicResource XpWarnBack}" BorderBrush="{DynamicResource XpWarnBorder}"
                 BorderThickness="1" Padding="8,6" Margin="0,0,0,8" Visibility="Collapsed">
             <TextBlock TextWrapping="Wrap">
                 <Run FontWeight="Bold">Your current files and the newest autosave both have progress the other one doesn't.</Run>
                 <Run>Pick which one to continue. The other one is kept as an autosave, so nothing is lost.</Run>
             </TextBlock>
         </Border>
-        <Border x:Name="OfflineBar" DockPanel.Dock="Top" Background="{StaticResource XpWarnBack}" BorderBrush="#C9B35A"
+        <Border x:Name="OfflineBar" TextElement.Foreground="{DynamicResource XpWarnText}" DockPanel.Dock="Top" Background="{DynamicResource XpWarnBack}" BorderBrush="{DynamicResource XpWarnBorder}"
                 BorderThickness="1" Padding="8,6" Margin="0,0,0,8" Visibility="Collapsed">
             <TextBlock TextWrapping="Wrap" Text="Couldn't reach Google Drive. Showing the saves on this PC only."/>
         </Border>
@@ -44,10 +44,10 @@
                 <ColumnDefinition Width="130"/>
                 <ColumnDefinition Width="70"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Text="Save" Foreground="{StaticResource XpTextSoft}"/>
-            <TextBlock Grid.Column="1" Text="Device" Foreground="{StaticResource XpTextSoft}"/>
-            <TextBlock Grid.Column="2" Text="Date" Foreground="{StaticResource XpTextSoft}"/>
-            <TextBlock Grid.Column="3" Text="Size" Foreground="{StaticResource XpTextSoft}" HorizontalAlignment="Right"/>
+            <TextBlock Text="Save" Foreground="{DynamicResource XpTextSoft}"/>
+            <TextBlock Grid.Column="1" Text="Device" Foreground="{DynamicResource XpTextSoft}"/>
+            <TextBlock Grid.Column="2" Text="Date" Foreground="{DynamicResource XpTextSoft}"/>
+            <TextBlock Grid.Column="3" Text="Size" Foreground="{DynamicResource XpTextSoft}" HorizontalAlignment="Right"/>
         </Grid>
 
         <ListBox x:Name="Rows" SelectionChanged="Rows_SelectionChanged" MouseDoubleClick="Rows_DoubleClick"
@@ -63,7 +63,7 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{Binding Title}" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
-                            <Border Background="{StaticResource XpBadge}" CornerRadius="2" Margin="6,0,0,0" VerticalAlignment="Center"
+                            <Border Background="{DynamicResource XpBadge}" CornerRadius="2" Margin="6,0,0,0" VerticalAlignment="Center"
                                     Visibility="{Binding IsLatest, Converter={StaticResource BoolToVis}}">
                                 <TextBlock Text="Latest" Style="{StaticResource XpBadgeText}"/>
                             </Border>

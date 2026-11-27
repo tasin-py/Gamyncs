@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/tasin-py/Gamyncs/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/tasin-py/Gamyncs?color=0A5BD8&label=release"></a>
-  <a href="https://github.com/tasin-py/Gamyncs/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/tasin-py/Gamyncs/total?color=0A5BD8"></a>
+  <a href="https://github.com/tasin-py/Gamyncs/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/tasin-py/Gamyncs/total?color=0A5BD8&amp;cacheSeconds=3600"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/github/license/tasin-py/Gamyncs?color=2CA02C"></a>
   <img alt="Windows 10 and 11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?logo=windows&logoColor=white">
   <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white">
@@ -15,8 +15,8 @@
   <a href="https://github.com/tasin-py/Gamyncs/commits"><img alt="Last commit" src="https://img.shields.io/github/last-commit/tasin-py/Gamyncs?color=6B7280"></a>
   <img alt="Code size" src="https://img.shields.io/github/languages/code-size/tasin-py/Gamyncs?color=6B7280">
   <a href="https://github.com/tasin-py/Gamyncs/issues"><img alt="Issues" src="https://img.shields.io/github/issues/tasin-py/Gamyncs?color=6B7280"></a>
-  <a href="https://github.com/tasin-py/Gamyncs/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/tasin-py/Gamyncs?style=flat&color=F5B301"></a>
-  <a href="https://github.com/tasin-py/Gamyncs/network/members"><img alt="Forks" src="https://img.shields.io/github/forks/tasin-py/Gamyncs?style=flat&color=6B7280"></a>
+  <a href="https://github.com/tasin-py/Gamyncs/stargazers"><img alt="Stars" src="https://badgen.net/github/stars/tasin-py/Gamyncs?color=F5B301&amp;icon=github"></a>
+  <a href="https://github.com/tasin-py/Gamyncs/network/members"><img alt="Forks" src="https://badgen.net/github/forks/tasin-py/Gamyncs?color=6B7280&amp;icon=github"></a>
   <a href="https://www.supportkori.com/tasinpy"><img alt="Buy Me a Coffee" src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black"></a>
 </p>
 
@@ -51,13 +51,17 @@ It's lightweight. The installer is 2.2 MB and needs no admin rights. While a gam
 - **Tray and startup.** Starts with Windows and closing the window keeps it in the tray (both on by default, both can be turned off). In the tray it only retries uploads that failed, for example while you were offline.
 - **Your name on saves.** Choose the name shown next to every save you make from this PC.
 - **Offline works.** Without a connection, saves stay on the PC and upload later.
-- **One-click updates** from Settings or the About window, plus a classic flat Windows XP blue look.
+- **Themes.** Classic XP blue, Minimal light, Minimal dark, Pitch black and Midnight blue. Pick one in Settings and it changes straight away.
+- **Your library, your way.** Show games as a list, tiles, icons with names, or icons only (hover an icon for its details). Sort by name, last played or last synced, or drag games into your own order.
+- **Quick actions.** Select a game and Play, Edit, Delete and Refresh appear on the toolbar. Click empty space or press Esc to deselect.
+- **Paths at a glance.** In Details, hover the game or save path to see the full location; double-click to open it.
+- **One-click updates** from Settings or the About window.
 
 ## Screenshots
 
 <p align="center">
   <img src="docs/images/01-main.png" alt="Gamyncs main window with a game library and task pane" width="760"><br>
-  <sub>The library. Games from your other PCs show "Not set up on this PC" until you double-click and choose their exe.</sub>
+  <sub>The library. Select a game for Play, Edit, Delete and Refresh. Games from your other PCs show "Not set up on this PC" until you double-click and choose their exe.</sub>
 </p>
 
 <p align="center">
@@ -67,11 +71,18 @@ It's lightweight. The installer is 2.2 MB and needs no admin rights. While a gam
 
 <table>
   <tr>
+    <td align="center"><img src="docs/images/08-dark.png" alt="Gamyncs in the Minimal dark theme" width="420"><br><sub>Minimal dark theme (four more in Settings)</sub></td>
+    <td align="center"><img src="docs/images/09-icons-tooltip.png" alt="Icons only view with the game's details shown on hover" width="420"><br><sub>Icons only: hover a game for its details</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="docs/images/10-list.png" alt="List view sorted by last played" width="560"><br><sub>List view, sorted by last played. Drag games to arrange them yourself.</sub></td>
+  </tr>
+  <tr>
     <td align="center"><img src="docs/images/03-autosaves.png" alt="Autosaves window" width="420"><br><sub>7 rolling autosaves, with a Refresh button</sub></td>
     <td align="center"><img src="docs/images/07-manual.png" alt="Manual saves window" width="420"><br><sub>7 manual slots, named the way you like</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/images/04-settings.png" alt="Settings window" width="340"><br><sub>Settings: your name on saves, startup, tray, countdown, updates</sub></td>
+    <td align="center"><img src="docs/images/04-settings.png" alt="Settings window" width="340"><br><sub>Settings: theme, your name on saves, startup, tray, countdown, updates</sub></td>
     <td align="center"><img src="docs/images/05-about.png" alt="About window with update check and Buy Me a Coffee" width="380"><br><sub>About: one-click updates and Buy Me a Coffee</sub></td>
   </tr>
   <tr>
@@ -81,12 +92,12 @@ It's lightweight. The installer is 2.2 MB and needs no admin rights. While a gam
 
 ## Install
 
-1. Download **`Gamyncs-Setup-1.0.2.exe`** from the [latest release](https://github.com/tasin-py/Gamyncs/releases/latest).
+1. Download **`Gamyncs-Setup-1.1.0.exe`** from the [latest release](https://github.com/tasin-py/Gamyncs/releases/latest).
 2. Run it. It installs for your Windows user only, so it doesn't ask for admin rights. You can choose the folder.
 3. If the .NET 10 Desktop Runtime isn't installed, the installer downloads and installs it for you (about 55 MB, once).
 4. On the last page, choose whether to launch Gamyncs, add a desktop shortcut and open this page. All three are ticked by default.
 
-Prefer no installer? Download **`Gamyncs-1.0.2-portable.zip`**, unzip it anywhere and run `Gamyncs.exe`. You need the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
+Prefer no installer? Download **`Gamyncs-1.1.0-portable.zip`**, unzip it anywhere and run `Gamyncs.exe`. You need the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 **Requirements:** Windows 10 or 11 (64-bit), and a Google account for syncing.
 
@@ -103,7 +114,9 @@ Tips:
 
 - **Autosaves / Manual saves** (toolbar) show every stored save. *Refresh* (or F5) checks Google Drive again.
 - Right-click a game for its menu: change icon, shortcuts, open the save folder, edit or remove.
-- *Settings* has your name on saves, Start with Windows, Close to tray, the save picker and its countdown.
+- **Sort** and **View** (top right) change the order and the layout. Drag a game to put it where you want; the order is remembered.
+- Keys: **Esc** deselects, **Delete** removes the selected game, **F5** refreshes, **Enter** plays.
+- *Settings* has the theme, your name on saves, Start with Windows, Close to tray, the save picker and its countdown.
 - To quit completely, right-click the tray icon and choose **Exit**.
 
 ## Your Google Drive and privacy
@@ -155,6 +168,28 @@ Smoke tests: `dotnet run --project tests/Gamyncs.SmokeTest`
 ## Changelog
 
 <details open>
+<summary><b>v1.1.0</b> (2026-11-27)</summary>
+
+<br>
+
+Copy this text for the release notes:
+
+```text
+Gamyncs 1.1.0
+
+- Themes: Classic XP blue, Minimal light, Minimal dark, Pitch black and Midnight blue (Settings, live preview)
+- Selecting a game shows Play, Edit, Delete and Refresh on the toolbar
+- Click empty space or press Esc to deselect; no game is selected on start
+- Sort by name, last played or last synced, or drag games into your own order
+- Views: list, tiles, icons with names, icons only (hover an icon for its details)
+- Details: hover the game or save path for the full location, double-click to open it
+- Keys: Delete removes the selected game, F5 refreshes, Enter plays
+- Thin scroll bars that follow the theme
+```
+
+</details>
+
+<details>
 <summary><b>v1.0.2</b> (2026-11-27)</summary>
 
 <br>

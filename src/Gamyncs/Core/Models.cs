@@ -28,6 +28,9 @@ public sealed class GameEntry
 
     public DateTime AddedUtc { get; set; } = DateTime.UtcNow;
 
+    /// <summary>When the game was last started from Gamyncs on this PC.</summary>
+    public DateTime? LastPlayedUtc { get; set; }
+
     [JsonIgnore] public bool IsLocated => !string.IsNullOrEmpty(ExePath) && File.Exists(ExePath);
     [JsonIgnore] public bool HasSaveDir => !string.IsNullOrEmpty(SaveDir);
 }
@@ -111,6 +114,18 @@ public sealed class AppConfig
 
     public string? GoogleEmail { get; set; }
     public int CountdownSeconds { get; set; } = 8;
+
+    /// <summary>Library order: Manual (drag and drop), Name, LastPlayed or LastSynced.</summary>
+    public string SortMode { get; set; } = "Name";
+
+    /// <summary>Game ids in the order the user dragged them into (Manual sort).</summary>
+    public List<string> ManualOrder { get; set; } = new();
+
+    /// <summary>Library view: Tiles (icon, name and status), List, Icons (icon with name) or IconsOnly.</summary>
+    public string ViewMode { get; set; } = "Tiles";
+
+    /// <summary>Colour theme: Classic, Light, Dark, Black or Midnight.</summary>
+    public string Theme { get; set; } = "Classic";
 
     /// <summary>Settings format version, for one-time upgrades of older configs.</summary>
     public int ConfigVersion { get; set; }

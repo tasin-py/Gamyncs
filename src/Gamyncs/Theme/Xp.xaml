@@ -3,7 +3,9 @@
                     xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
                     xmlns:ui="clr-namespace:Gamyncs.Ui">
 
-    <!-- ============ Classic XP blue palette (flat 2D, no orange) ============ -->
+    <!-- ============ Classic XP blue palette (flat 2D, no orange) ============
+         This is the Classic theme. Other themes replace these brushes at run time (ThemeService),
+         which is why colours below are DynamicResource. -->
     <Color x:Key="XpTitleColor">#0A5BD8</Color>
     <SolidColorBrush x:Key="XpTitle" Color="#0A5BD8"/>
     <SolidColorBrush x:Key="XpTitleLight" Color="#3D86F0"/>
@@ -32,6 +34,31 @@
     <SolidColorBrush x:Key="XpLink" Color="#0033CC"/>
     <SolidColorBrush x:Key="XpBadge" Color="#0A5BD8"/>
     <SolidColorBrush x:Key="XpWarnBack" Color="#FFFFE1"/>
+    <SolidColorBrush x:Key="XpWarnBorder" Color="#C9B35A"/>
+    <SolidColorBrush x:Key="XpWarnText" Color="#000000"/>
+    <SolidColorBrush x:Key="XpTitleText" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="XpCaption" Color="#2C6FEA"/>
+    <SolidColorBrush x:Key="XpCaptionBorder" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="XpCaptionGlyph" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="XpField" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="XpFieldReadOnly" Color="#F7F6F0"/>
+    <SolidColorBrush x:Key="XpToolHover" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="XpCheckBorder" Color="#1C5180"/>
+    <SolidColorBrush x:Key="XpBusyBorder" Color="#7A8CA8"/>
+    <SolidColorBrush x:Key="XpProgressBorder" Color="#686868"/>
+    <SolidColorBrush x:Key="XpButtonDisabledBorder" Color="#C9C7BA"/>
+    <SolidColorBrush x:Key="XpBanner" Color="#0A5BD8"/>
+    <SolidColorBrush x:Key="XpBannerText" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="XpBannerSoft" Color="#DDE8FF"/>
+    <SolidColorBrush x:Key="XpScrollThumb" Color="#C1C9D9"/>
+    <SolidColorBrush x:Key="XpScrollTrack" Color="#F1F1EC"/>
+    <!-- main window: library area and the XP task pane -->
+    <SolidColorBrush x:Key="XpLibrary" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="PaneBack" Color="#7A99E1"/>
+    <SolidColorBrush x:Key="PaneGroupHead" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="PaneGroupBody" Color="#D6DFF7"/>
+    <SolidColorBrush x:Key="PaneHeadText" Color="#215DC6"/>
+    <SolidColorBrush x:Key="PaneGroupBorder" Color="#FFFFFF"/>
 
     <BooleanToVisibilityConverter x:Key="BoolToVis"/>
 
@@ -44,12 +71,12 @@
         <Setter Property="Height" Value="21"/>
         <Setter Property="Margin" Value="2,0,0,0"/>
         <Setter Property="Focusable" Value="False"/>
-        <Setter Property="Background" Value="#2C6FEA"/>
+        <Setter Property="Background" Value="{DynamicResource XpCaption}"/>
         <Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="White"
+                    <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource XpCaptionBorder}"
                             BorderThickness="1" CornerRadius="3">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
@@ -68,8 +95,8 @@
 
     <!-- ============ XP window frame ============ -->
     <Style x:Key="XpWindowStyle" TargetType="{x:Type ui:XpWindow}">
-        <Setter Property="Background" Value="{StaticResource XpFace}"/>
-        <Setter Property="Foreground" Value="{StaticResource XpText}"/>
+        <Setter Property="Background" Value="{DynamicResource XpFace}"/>
+        <Setter Property="Foreground" Value="{DynamicResource XpText}"/>
         <Setter Property="FontFamily" Value="{StaticResource XpFont}"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
@@ -84,14 +111,14 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ui:XpWindow}">
-                    <Border x:Name="Outer" Background="{StaticResource XpFrame}" CornerRadius="0" Padding="3,0,3,3">
+                    <Border x:Name="Outer" Background="{DynamicResource XpFrame}" CornerRadius="0" Padding="3,0,3,3">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="28"/>
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
                             <!-- title bar -->
-                            <Border x:Name="TitleBar" Grid.Row="0" Background="{StaticResource XpTitle}" CornerRadius="0" Margin="-3,0,-3,0">
+                            <Border x:Name="TitleBar" Grid.Row="0" Background="{DynamicResource XpTitle}" CornerRadius="0" Margin="-3,0,-3,0">
                                 <Grid Margin="6,0,5,0">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto"/>
@@ -99,23 +126,23 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <Border Grid.ColumnSpan="3" Height="1" VerticalAlignment="Top" Margin="2,1,2,0"
-                                            Background="{StaticResource XpTitleLight}"/>
+                                            Background="{DynamicResource XpTitleLight}"/>
                                     <Image Source="{TemplateBinding Icon}" Width="16" Height="16" Margin="0,0,6,0"
                                            VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
-                                    <TextBlock Grid.Column="1" Text="{TemplateBinding Title}" Foreground="White"
+                                    <TextBlock Grid.Column="1" Text="{TemplateBinding Title}" Foreground="{DynamicResource XpTitleText}"
                                                FontFamily="{StaticResource XpTitleFont}" FontWeight="Bold" FontSize="13"
                                                VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                         <Button x:Name="PART_Min" Style="{StaticResource XpCaptionButton}" ToolTip="Minimize"
                                                 Command="{x:Static SystemCommands.MinimizeWindowCommand}">
-                                            <Rectangle Width="7" Height="2" Fill="White" VerticalAlignment="Bottom" Margin="0,6,0,0"/>
+                                            <Rectangle Width="7" Height="2" Fill="{DynamicResource XpCaptionGlyph}" VerticalAlignment="Bottom" Margin="0,6,0,0"/>
                                         </Button>
                                         <Button x:Name="PART_Max" Style="{StaticResource XpCaptionButton}" ToolTip="Maximize"
                                                 Command="{x:Static ui:XpWindow.ToggleMaximizeCommand}">
-                                            <Border Width="9" Height="9" BorderBrush="White" BorderThickness="1,2,1,1"/>
+                                            <Border Width="9" Height="9" BorderBrush="{DynamicResource XpCaptionGlyph}" BorderThickness="1,2,1,1"/>
                                         </Button>
                                         <Button x:Name="PART_Close" Style="{StaticResource XpCaptionButton}" ToolTip="Close"
-                                                Background="{StaticResource XpCloseRed}"
+                                                Background="{DynamicResource XpCloseRed}"
                                                 Command="{x:Static SystemCommands.CloseWindowCommand}">
                                             <Path Data="M0,0 L8,8 M8,0 L0,8" Stroke="White" StrokeThickness="2"/>
                                         </Button>
@@ -132,8 +159,8 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsActive" Value="False">
-                            <Setter TargetName="TitleBar" Property="Background" Value="{StaticResource XpTitleInactive}"/>
-                            <Setter TargetName="Outer" Property="Background" Value="{StaticResource XpFrameInactive}"/>
+                            <Setter TargetName="TitleBar" Property="Background" Value="{DynamicResource XpTitleInactive}"/>
+                            <Setter TargetName="Outer" Property="Background" Value="{DynamicResource XpFrameInactive}"/>
                         </Trigger>
                         <Trigger Property="WindowState" Value="Maximized">
                             <Setter TargetName="Outer" Property="Margin" Value="7"/>
@@ -154,7 +181,7 @@
 
     <!-- ============ Buttons ============ -->
     <Style TargetType="Button">
-        <Setter Property="Foreground" Value="{StaticResource XpText}"/>
+        <Setter Property="Foreground" Value="{DynamicResource XpText}"/>
         <Setter Property="FontFamily" Value="{StaticResource XpFont}"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="MinWidth" Value="75"/>
@@ -164,8 +191,8 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="outer" BorderBrush="{StaticResource XpButtonBorder}" BorderThickness="1"
-                            CornerRadius="3" Background="{StaticResource XpButtonFace}">
+                    <Border x:Name="outer" BorderBrush="{DynamicResource XpButtonBorder}" BorderThickness="1"
+                            CornerRadius="3" Background="{DynamicResource XpButtonFace}">
                         <Border x:Name="glow" BorderThickness="2" CornerRadius="2" BorderBrush="Transparent">
                             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center"
                                               VerticalAlignment="Center" RecognizesAccessKey="True"/>
@@ -173,20 +200,20 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsDefault" Value="True">
-                            <Setter TargetName="glow" Property="BorderBrush" Value="{StaticResource XpFocusGlow}"/>
+                            <Setter TargetName="glow" Property="BorderBrush" Value="{DynamicResource XpFocusGlow}"/>
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="glow" Property="BorderBrush" Value="{StaticResource XpFocusGlow}"/>
+                            <Setter TargetName="glow" Property="BorderBrush" Value="{DynamicResource XpFocusGlow}"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="glow" Property="BorderBrush" Value="{StaticResource XpHoverGlow}"/>
+                            <Setter TargetName="glow" Property="BorderBrush" Value="{DynamicResource XpHoverGlow}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="outer" Property="Background" Value="{StaticResource XpButtonPressed}"/>
+                            <Setter TargetName="outer" Property="Background" Value="{DynamicResource XpButtonPressed}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="outer" Property="BorderBrush" Value="#C9C7BA"/>
-                            <Setter Property="Foreground" Value="{StaticResource XpDisabledText}"/>
+                            <Setter TargetName="outer" Property="BorderBrush" Value="{DynamicResource XpButtonDisabledBorder}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource XpDisabledText}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -199,6 +226,7 @@
         <Setter Property="MinWidth" Value="0"/>
         <Setter Property="Padding" Value="6,3"/>
         <Setter Property="Margin" Value="0,0,2,0"/>
+        <Setter Property="Foreground" Value="{DynamicResource XpText}"/>
         <Setter Property="FontFamily" Value="{StaticResource XpFont}"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="Template">
@@ -210,11 +238,11 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="b" Property="Background" Value="#FFFFFF"/>
-                            <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource XpMenuBorder}"/>
+                            <Setter TargetName="b" Property="Background" Value="{DynamicResource XpToolHover}"/>
+                            <Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource XpMenuBorder}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="b" Property="Background" Value="{StaticResource XpButtonPressed}"/>
+                            <Setter TargetName="b" Property="Background" Value="{DynamicResource XpButtonPressed}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.45"/>
@@ -230,7 +258,7 @@
         <Setter Property="MinWidth" Value="0"/>
         <Setter Property="MinHeight" Value="0"/>
         <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Foreground" Value="{StaticResource XpLink}"/>
+        <Setter Property="Foreground" Value="{DynamicResource XpLink}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -254,10 +282,12 @@
         <Setter Property="FontFamily" Value="{StaticResource XpFont}"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="Padding" Value="2,2"/>
-        <Setter Property="BorderBrush" Value="{StaticResource XpFieldBorder}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource XpFieldBorder}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Background" Value="White"/>
-        <Setter Property="SelectionBrush" Value="{StaticResource XpSelection}"/>
+        <Setter Property="Background" Value="{DynamicResource XpField}"/>
+        <Setter Property="Foreground" Value="{DynamicResource XpText}"/>
+        <Setter Property="CaretBrush" Value="{DynamicResource XpText}"/>
+        <Setter Property="SelectionBrush" Value="{DynamicResource XpSelection}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TextBox">
@@ -267,10 +297,10 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsReadOnly" Value="True">
-                            <Setter Property="Background" Value="#F7F6F0"/>
+                            <Setter Property="Background" Value="{DynamicResource XpFieldReadOnly}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="{StaticResource XpDisabledText}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource XpDisabledText}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -282,12 +312,12 @@
     <Style TargetType="CheckBox">
         <Setter Property="FontFamily" Value="{StaticResource XpFont}"/>
         <Setter Property="FontSize" Value="11"/>
-        <Setter Property="Foreground" Value="{StaticResource XpText}"/>
+        <Setter Property="Foreground" Value="{DynamicResource XpText}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="CheckBox">
                     <StackPanel Orientation="Horizontal" Background="Transparent">
-                        <Border x:Name="box" Width="13" Height="13" Background="White" BorderBrush="#1C5180"
+                        <Border x:Name="box" Width="13" Height="13" Background="{DynamicResource XpField}" BorderBrush="{DynamicResource XpCheckBorder}"
                                 BorderThickness="1" VerticalAlignment="Center">
                             <Path x:Name="tick" Data="M1.5,5 L4,7.5 L9,1.5" Stroke="#21A121" StrokeThickness="2"
                                   Visibility="Collapsed" Margin="0.5,0.5,0,0"/>
@@ -299,10 +329,10 @@
                             <Setter TargetName="tick" Property="Visibility" Value="Visible"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource XpHoverGlow}"/>
+                            <Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource XpHoverGlow}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="{StaticResource XpDisabledText}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource XpDisabledText}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -321,11 +351,11 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
-                        <Border Grid.RowSpan="2" BorderBrush="{StaticResource XpGroupLine}" BorderThickness="1"
+                        <Border Grid.RowSpan="2" BorderBrush="{DynamicResource XpGroupLine}" BorderThickness="1"
                                 CornerRadius="4" Margin="0,7,0,0"/>
-                        <Border Grid.Row="0" Background="{StaticResource XpFace}" HorizontalAlignment="Left"
+                        <Border Grid.Row="0" Background="{DynamicResource XpFace}" HorizontalAlignment="Left"
                                 Margin="8,0,0,0" Padding="3,0">
-                            <ContentPresenter ContentSource="Header" TextElement.Foreground="{StaticResource XpGroupHeader}"/>
+                            <ContentPresenter ContentSource="Header" TextElement.Foreground="{DynamicResource XpGroupHeader}"/>
                         </Border>
                         <ContentPresenter Grid.Row="1" Margin="{TemplateBinding Padding}"/>
                     </Grid>
@@ -336,14 +366,16 @@
 
     <!-- ============ Lists ============ -->
     <Style TargetType="ListBox">
-        <Setter Property="BorderBrush" Value="{StaticResource XpFieldBorder}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource XpFieldBorder}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Background" Value="White"/>
+        <Setter Property="Background" Value="{DynamicResource XpField}"/>
+        <Setter Property="Foreground" Value="{DynamicResource XpText}"/>
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
     </Style>
 
     <Style TargetType="ListBoxItem">
         <Setter Property="Padding" Value="4,3"/>
+        <Setter Property="Foreground" Value="{DynamicResource XpText}"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -354,14 +386,14 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="b" Property="Background" Value="{StaticResource XpRowHover}"/>
+                            <Setter TargetName="b" Property="Background" Value="{DynamicResource XpRowHover}"/>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="b" Property="Background" Value="{StaticResource XpSelection}"/>
-                            <Setter Property="Foreground" Value="{StaticResource XpSelectionText}"/>
+                            <Setter TargetName="b" Property="Background" Value="{DynamicResource XpSelection}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource XpSelectionText}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="{StaticResource XpDisabledText}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource XpDisabledText}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -376,7 +408,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ContextMenu">
-                    <Border Background="White" BorderBrush="{StaticResource XpMenuBorder}" BorderThickness="1" Padding="2">
+                    <Border Background="{DynamicResource XpField}" BorderBrush="{DynamicResource XpMenuBorder}" BorderThickness="1" Padding="2">
                         <StackPanel IsItemsHost="True"/>
                     </Border>
                 </ControlTemplate>
@@ -385,19 +417,27 @@
     </Style>
 
     <Style TargetType="MenuItem">
+        <Setter Property="Foreground" Value="{DynamicResource XpText}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="MenuItem">
-                    <Border x:Name="b" Background="Transparent" Padding="20,3,24,3">
-                        <ContentPresenter ContentSource="Header" RecognizesAccessKey="True"/>
+                    <Border x:Name="b" Background="Transparent" Padding="4,3,24,3">
+                        <StackPanel Orientation="Horizontal">
+                            <Path x:Name="tick" Width="16" Data="M3,5 L5.5,7.5 L10,2" Stroke="{TemplateBinding Foreground}"
+                                  StrokeThickness="1.6" VerticalAlignment="Center" Visibility="Hidden"/>
+                            <ContentPresenter ContentSource="Header" RecognizesAccessKey="True"/>
+                        </StackPanel>
                     </Border>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="tick" Property="Visibility" Value="Visible"/>
+                        </Trigger>
                         <Trigger Property="IsHighlighted" Value="True">
-                            <Setter TargetName="b" Property="Background" Value="{StaticResource XpSelection}"/>
-                            <Setter Property="Foreground" Value="White"/>
+                            <Setter TargetName="b" Property="Background" Value="{DynamicResource XpSelection}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource XpSelectionText}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="{StaticResource XpDisabledText}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource XpDisabledText}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -409,7 +449,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Separator">
-                    <Border Height="1" Margin="2,3" Background="{StaticResource XpMenuBorder}"/>
+                    <Border Height="1" Margin="2,3" Background="{DynamicResource XpMenuBorder}"/>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -418,9 +458,9 @@
     <!-- ============ Progress bar (flat green blocks) ============ -->
     <Style TargetType="ProgressBar">
         <Setter Property="Height" Value="14"/>
-        <Setter Property="Foreground" Value="{StaticResource XpGreen}"/>
-        <Setter Property="Background" Value="White"/>
-        <Setter Property="BorderBrush" Value="#686868"/>
+        <Setter Property="Foreground" Value="{DynamicResource XpGreen}"/>
+        <Setter Property="Background" Value="{DynamicResource XpField}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource XpProgressBorder}"/>
         <Setter Property="BorderThickness" Value="1"/>
     </Style>
 
@@ -435,7 +475,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ProgressBar">
-                    <Border x:Name="Frame" Background="White" BorderBrush="#7A8CA8" BorderThickness="1" CornerRadius="2"
+                    <Border x:Name="Frame" Background="{DynamicResource XpField}" BorderBrush="{DynamicResource XpBusyBorder}" BorderThickness="1" CornerRadius="2"
                             Padding="1" ClipToBounds="True">
                         <Canvas ClipToBounds="True">
                             <StackPanel x:Name="Blocks" Orientation="Horizontal"
@@ -443,9 +483,9 @@
                                 <StackPanel.RenderTransform>
                                     <TranslateTransform x:Name="Slide" X="-30"/>
                                 </StackPanel.RenderTransform>
-                                <Rectangle Width="6" Margin="0,0,2,0" Fill="{StaticResource XpGreen}"/>
-                                <Rectangle Width="6" Margin="0,0,2,0" Fill="{StaticResource XpGreen}"/>
-                                <Rectangle Width="6" Fill="{StaticResource XpGreen}"/>
+                                <Rectangle Width="6" Margin="0,0,2,0" Fill="{DynamicResource XpGreen}"/>
+                                <Rectangle Width="6" Margin="0,0,2,0" Fill="{DynamicResource XpGreen}"/>
+                                <Rectangle Width="6" Fill="{DynamicResource XpGreen}"/>
                             </StackPanel>
                         </Canvas>
                     </Border>
@@ -478,7 +518,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ProgressBar">
-                    <Border x:Name="Frame" Background="White" BorderBrush="#7A8CA8" BorderThickness="1" CornerRadius="2"
+                    <Border x:Name="Frame" Background="{DynamicResource XpField}" BorderBrush="{DynamicResource XpBusyBorder}" BorderThickness="1" CornerRadius="2"
                             Padding="1" ClipToBounds="True">
                         <Canvas ClipToBounds="True">
                             <StackPanel x:Name="Blocks" Orientation="Horizontal"
@@ -486,9 +526,9 @@
                                 <StackPanel.RenderTransform>
                                     <TranslateTransform x:Name="Slide" X="-30"/>
                                 </StackPanel.RenderTransform>
-                                <Rectangle Width="9" Margin="0,0,2,0" Fill="{StaticResource XpGreen}"/>
-                                <Rectangle Width="9" Margin="0,0,2,0" Fill="{StaticResource XpGreen}"/>
-                                <Rectangle Width="9" Fill="{StaticResource XpGreen}"/>
+                                <Rectangle Width="9" Margin="0,0,2,0" Fill="{DynamicResource XpGreen}"/>
+                                <Rectangle Width="9" Margin="0,0,2,0" Fill="{DynamicResource XpGreen}"/>
+                                <Rectangle Width="9" Fill="{DynamicResource XpGreen}"/>
                             </StackPanel>
                         </Canvas>
                     </Border>
@@ -513,10 +553,113 @@
     </Style>
 
     <Style TargetType="ToolTip">
-        <Setter Property="Background" Value="{StaticResource XpWarnBack}"/>
-        <Setter Property="BorderBrush" Value="Black"/>
+        <Setter Property="Background" Value="{DynamicResource XpWarnBack}"/>
+        <Setter Property="Foreground" Value="{DynamicResource XpWarnText}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource XpMenuBorder}"/>
         <Setter Property="FontFamily" Value="{StaticResource XpFont}"/>
         <Setter Property="FontSize" Value="11"/>
+    </Style>
+
+    <!-- ============ Radio button (round, matches the check box) ============ -->
+    <Style TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{StaticResource XpFont}"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Foreground" Value="{DynamicResource XpText}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <StackPanel Orientation="Horizontal" Background="Transparent">
+                        <Grid Width="13" Height="13" VerticalAlignment="Center">
+                            <Ellipse x:Name="box" Fill="{DynamicResource XpField}" Stroke="{DynamicResource XpCheckBorder}" StrokeThickness="1"/>
+                            <Ellipse x:Name="dot" Width="5" Height="5" Fill="{DynamicResource XpGreen}" Visibility="Collapsed"/>
+                        </Grid>
+                        <ContentPresenter Margin="5,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="dot" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="box" Property="Stroke" Value="{DynamicResource XpHoverGlow}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============ Scroll bars (thin, flat; follow the theme) ============ -->
+    <Style x:Key="XpScrollThumbStyle" TargetType="Thumb">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Border x:Name="t" Background="{DynamicResource XpScrollThumb}" CornerRadius="4" Margin="2"/>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="t" Property="Background" Value="{DynamicResource XpHoverGlow}"/>
+                        </Trigger>
+                        <Trigger Property="IsDragging" Value="True">
+                            <Setter TargetName="t" Property="Background" Value="{DynamicResource XpSelection}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="XpScrollPage" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RepeatButton">
+                    <Border Background="Transparent"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <ControlTemplate x:Key="XpScrollV" TargetType="ScrollBar">
+        <Border Background="{DynamicResource XpScrollTrack}">
+            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                <Track.DecreaseRepeatButton>
+                    <RepeatButton Style="{StaticResource XpScrollPage}" Command="ScrollBar.PageUpCommand"/>
+                </Track.DecreaseRepeatButton>
+                <Track.IncreaseRepeatButton>
+                    <RepeatButton Style="{StaticResource XpScrollPage}" Command="ScrollBar.PageDownCommand"/>
+                </Track.IncreaseRepeatButton>
+                <Track.Thumb>
+                    <Thumb Style="{StaticResource XpScrollThumbStyle}" MinHeight="24"/>
+                </Track.Thumb>
+            </Track>
+        </Border>
+    </ControlTemplate>
+    <ControlTemplate x:Key="XpScrollH" TargetType="ScrollBar">
+        <Border Background="{DynamicResource XpScrollTrack}">
+            <Track x:Name="PART_Track" IsDirectionReversed="False">
+                <Track.DecreaseRepeatButton>
+                    <RepeatButton Style="{StaticResource XpScrollPage}" Command="ScrollBar.PageLeftCommand"/>
+                </Track.DecreaseRepeatButton>
+                <Track.IncreaseRepeatButton>
+                    <RepeatButton Style="{StaticResource XpScrollPage}" Command="ScrollBar.PageRightCommand"/>
+                </Track.IncreaseRepeatButton>
+                <Track.Thumb>
+                    <Thumb Style="{StaticResource XpScrollThumbStyle}" MinWidth="24"/>
+                </Track.Thumb>
+            </Track>
+        </Border>
+    </ControlTemplate>
+    <Style TargetType="ScrollBar">
+        <Setter Property="Width" Value="12"/>
+        <Setter Property="MinWidth" Value="12"/>
+        <Setter Property="Template" Value="{StaticResource XpScrollV}"/>
+        <Style.Triggers>
+            <Trigger Property="Orientation" Value="Horizontal">
+                <Setter Property="Width" Value="Auto"/>
+                <Setter Property="MinWidth" Value="0"/>
+                <Setter Property="Height" Value="12"/>
+                <Setter Property="MinHeight" Value="12"/>
+                <Setter Property="Template" Value="{StaticResource XpScrollH}"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <!-- Small blue "Latest" badge -->
@@ -531,6 +674,6 @@
     <Style x:Key="XpHeading" TargetType="TextBlock">
         <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="FontSize" Value="12"/>
-        <Setter Property="Foreground" Value="{StaticResource XpGroupHeader}"/>
+        <Setter Property="Foreground" Value="{DynamicResource XpGroupHeader}"/>
     </Style>
 </ResourceDictionary>

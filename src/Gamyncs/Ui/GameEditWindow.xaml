@@ -19,8 +19,8 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <Border Grid.RowSpan="3" Width="56" Height="56" BorderBrush="{StaticResource XpFieldBorder}" BorderThickness="1"
-                        Background="White" HorizontalAlignment="Left" VerticalAlignment="Top" ToolTip="Game icon (from the exe)">
+                <Border Grid.RowSpan="3" Width="56" Height="56" BorderBrush="{DynamicResource XpFieldBorder}" BorderThickness="1"
+                        Background="{DynamicResource XpField}" HorizontalAlignment="Left" VerticalAlignment="Top" ToolTip="Game icon (from the exe)">
                     <Image x:Name="IconPreview" Width="48" Height="48" RenderOptions.BitmapScalingMode="HighQuality"/>
                 </Border>
                 <Button Grid.Row="3" Content="Change icon" Style="{StaticResource XpLinkButton}" Click="ChangeIcon_Click"
@@ -46,9 +46,9 @@
                     <Button DockPanel.Dock="Right" Content="Browse…" Click="BrowseSave_Click" Margin="6,0,0,0"/>
                     <TextBox x:Name="SaveBox" TextChanged="SaveBox_TextChanged"/>
                 </DockPanel>
-                <TextBlock x:Name="SaveInfo" Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{StaticResource XpTextSoft}"/>
+                <TextBlock x:Name="SaveInfo" Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{DynamicResource XpTextSoft}"/>
 
-                <Border x:Name="FoundPanel" Margin="0,8,0,0" Background="White" BorderBrush="{StaticResource XpFieldBorder}"
+                <Border x:Name="FoundPanel" Margin="0,8,0,0" Background="{DynamicResource XpField}" BorderBrush="{DynamicResource XpFieldBorder}"
                         BorderThickness="1" Padding="6" Visibility="Collapsed">
                     <StackPanel>
                         <TextBlock x:Name="FoundTitle" FontWeight="Bold" Margin="0,0,0,4"/>

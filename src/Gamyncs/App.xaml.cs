@@ -16,8 +16,11 @@ namespace Gamyncs;
 /// </summary>
 public partial class App : Application
 {
-    private const string UiMutexName = "Gamyncs.UI.SingleInstance";
-    private const string ShowEventName = "Gamyncs.UI.Show";
+    // A separate data folder (GAMYNCS_DATA_DIR, used for testing) is a separate instance.
+    private static readonly string InstanceTag = Environment.GetEnvironmentVariable("GAMYNCS_DATA_DIR") is { Length: > 0 } dir
+        ? "." + dir.ToUpperInvariant().Aggregate(2166136261u, (h, c) => (h ^ c) * 16777619u) : ""; // stable FNV-1a
+    private static readonly string UiMutexName = "Gamyncs.UI.SingleInstance" + InstanceTag;
+    private static readonly string ShowEventName = "Gamyncs.UI.Show" + InstanceTag;
 
     private Mutex? _uiMutex;
     private EventWaitHandle? _showEvent;
@@ -32,6 +35,8 @@ public partial class App : Application
 
         try
         {
+            ThemeService.Apply(Config.Current.Theme); // before any window, so the --launch picker is themed too
+
             if (args.Length >= 2 && args[0].Equals("--launch", StringComparison.OrdinalIgnoreCase))
             {
                 await LaunchController.RunAsync(args[1], owner: null);

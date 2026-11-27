@@ -3,58 +3,188 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="clr-namespace:Gamyncs.Ui"
              Title="Gamyncs" Width="860" Height="560" MinWidth="640" MinHeight="420"
-             WindowStartupLocation="CenterScreen">
+             WindowStartupLocation="CenterScreen" PreviewKeyDown="Window_PreviewKeyDown">
     <ui:XpWindow.Resources>
-        <!-- XP task-pane look -->
-        <SolidColorBrush x:Key="PaneBack" Color="#7A99E1"/>
-        <SolidColorBrush x:Key="PaneGroupHead" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="PaneGroupBody" Color="#D6DFF7"/>
-        <SolidColorBrush x:Key="PaneHeadText" Color="#215DC6"/>
-
         <Style x:Key="TaskLink" TargetType="Button" BasedOn="{StaticResource XpLinkButton}">
-            <Setter Property="Foreground" Value="#215DC6"/>
+            <Setter Property="Foreground" Value="{DynamicResource PaneHeadText}"/>
             <Setter Property="Margin" Value="0,3"/>
             <Setter Property="HorizontalAlignment" Value="Left"/>
         </Style>
         <Style x:Key="PaneHeader" TargetType="TextBlock">
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Foreground" Value="{StaticResource PaneHeadText}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PaneHeadText}"/>
             <Setter Property="Margin" Value="10,5"/>
         </Style>
+        <!-- a path in Details: hover shows the full path, double-click opens it -->
+        <Style x:Key="PathText" TargetType="TextBlock">
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="ToolTipService.Placement" Value="Mouse"/>
+            <Setter Property="ToolTipService.ShowDuration" Value="30000"/>
+            <Setter Property="ToolTipService.InitialShowDelay" Value="300"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="TextDecorations" Value="Underline"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="ToolSep" TargetType="Rectangle">
+            <Setter Property="Width" Value="1"/>
+            <Setter Property="Fill" Value="{DynamicResource XpFaceDark}"/>
+            <Setter Property="Margin" Value="4,2"/>
+        </Style>
+
+        <!-- details shown when hovering a game in the icon views -->
+        <ToolTip x:Key="TileTip" x:Shared="False" Placement="Mouse">
+            <StackPanel MaxWidth="320">
+                <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                <TextBlock Text="{Binding Status}" Margin="0,3,0,0"/>
+                <TextBlock Text="{Binding Status2}"/>
+                <TextBlock Text="{Binding PlayedText}"/>
+                <TextBlock Text="{Binding SyncedText}"/>
+            </StackPanel>
+        </ToolTip>
+
+        <!-- ===== views ===== -->
+        <ItemsPanelTemplate x:Key="WrapPanelTemplate">
+            <WrapPanel Margin="8"/>
+        </ItemsPanelTemplate>
+        <ItemsPanelTemplate x:Key="ListPanelTemplate">
+            <StackPanel Margin="4"/>
+        </ItemsPanelTemplate>
+
+        <Style x:Key="TilesItem" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="Width" Value="230"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Padding" Value="6"/>
+        </Style>
+        <Style x:Key="ListItem" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="Margin" Value="0,0,0,1"/>
+            <Setter Property="Padding" Value="6,3"/>
+        </Style>
+        <Style x:Key="IconsItem" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="Width" Value="104"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Padding" Value="4,6"/>
+            <Setter Property="ToolTip" Value="{StaticResource TileTip}"/>
+            <Setter Property="ToolTipService.Placement" Value="Mouse"/>
+            <Setter Property="ToolTipService.InitialShowDelay" Value="350"/>
+        </Style>
+        <Style x:Key="IconsOnlyItem" TargetType="ListBoxItem" BasedOn="{StaticResource IconsItem}">
+            <Setter Property="Width" Value="76"/>
+            <Setter Property="Padding" Value="6"/>
+        </Style>
+
+        <DataTemplate x:Key="TilesTemplate">
+            <DockPanel>
+                <Image Source="{Binding Icon}" Width="48" Height="48" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality"
+                       Opacity="{Binding IconOpacity}"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Name}" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Status}" Opacity="0.75" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Status2}" Opacity="0.75" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </DockPanel>
+        </DataTemplate>
+        <DataTemplate x:Key="ListTemplate">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="2*" MinWidth="120"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="1.4*"/>
+                </Grid.ColumnDefinitions>
+                <Image Source="{Binding Icon}" Width="24" Height="24" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality"
+                       Opacity="{Binding IconOpacity}"/>
+                <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="Bold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Grid.Column="2" Text="{Binding Status}" Opacity="0.75" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="8,0,0,0"/>
+                <TextBlock Grid.Column="3" Text="{Binding Status2}" Opacity="0.75" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="8,0,0,0"/>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="IconsTemplate">
+            <StackPanel>
+                <Image Source="{Binding Icon}" Width="48" Height="48" RenderOptions.BitmapScalingMode="HighQuality"
+                       Opacity="{Binding IconOpacity}"/>
+                <TextBlock Text="{Binding Name}" Margin="0,5,0,0" TextAlignment="Center" TextWrapping="Wrap"
+                           MaxHeight="28" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+        </DataTemplate>
+        <DataTemplate x:Key="IconsOnlyTemplate">
+            <Image Source="{Binding Icon}" Width="48" Height="48" RenderOptions.BitmapScalingMode="HighQuality"
+                   Opacity="{Binding IconOpacity}"/>
+        </DataTemplate>
     </ui:XpWindow.Resources>
 
     <DockPanel>
         <!-- toolbar -->
-        <Border DockPanel.Dock="Top" BorderBrush="{StaticResource XpFaceDark}" BorderThickness="0,0,0,1" Padding="4,3">
-            <StackPanel Orientation="Horizontal">
-                <Button Style="{StaticResource XpToolButton}" Click="Add_Click" ToolTip="Add a game">
-                    <StackPanel Orientation="Horizontal">
-                        <Border Width="16" Height="16" Background="#2CA02C" CornerRadius="8" Margin="0,0,5,0">
-                            <TextBlock Text="+" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-2,0,0"/>
-                        </Border>
-                        <TextBlock Text="Add game" VerticalAlignment="Center"/>
+        <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource XpFaceDark}" BorderThickness="0,0,0,1" Padding="4,3">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Button x:Name="SortButton" Style="{StaticResource XpToolButton}" Click="Sort_Click" ToolTip="Change the order of your games">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Sort" VerticalAlignment="Center"/>
+                            <Path Data="M0,0 L7,0 L3.5,4 Z" Fill="{DynamicResource XpText}" Margin="5,1,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="ViewButton" Style="{StaticResource XpToolButton}" Click="View_Click" ToolTip="Change how your games are shown">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="View" VerticalAlignment="Center"/>
+                            <Path Data="M0,0 L7,0 L3.5,4 Z" Fill="{DynamicResource XpText}" Margin="5,1,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <WrapPanel>
+                    <Button Style="{StaticResource XpToolButton}" Click="Add_Click" ToolTip="Add a game">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="16" Height="16" Background="{DynamicResource XpGreen}" CornerRadius="8" Margin="0,0,5,0">
+                                <TextBlock Text="+" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-2,0,0"/>
+                            </Border>
+                            <TextBlock Text="Add game" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <!-- shown while a game is selected -->
+                    <StackPanel x:Name="GameTools" Orientation="Horizontal" Visibility="Collapsed">
+                        <Button Style="{StaticResource XpToolButton}" Click="Play_Click" ToolTip="Sync and play (or double-click the game)">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M0,0 L10,6 L0,12 Z" Fill="{DynamicResource XpGreen}" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Play" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource XpToolButton}" Click="Edit_Click" ToolTip="Change the game's name, exe and save folder">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M0,10 L0,12 L2,12 L10,4 L8,2 Z M9,1 L11,3 L12,2 L10,0 Z" Fill="{DynamicResource XpText}" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Edit" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource XpToolButton}" Click="Remove_Click" ToolTip="Remove the game from Gamyncs (Delete key)">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M0,0 L8,8 M8,0 L0,8" Stroke="{DynamicResource XpCloseRed}" StrokeThickness="2" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Delete" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource XpToolButton}" Click="RefreshGame_Click" ToolTip="Check the game's files and Google Drive again (F5)">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M10,3 A5,5 0 1 0 11,8 M10,3 L10,0 M10,3 L7,3" Stroke="{DynamicResource XpText}" StrokeThickness="1.5"
+                                      Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Refresh" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Rectangle Style="{StaticResource ToolSep}"/>
+                        <Button Style="{StaticResource XpToolButton}" Content="Autosaves" Click="Autosaves_Click"/>
+                        <Button Style="{StaticResource XpToolButton}" Content="Manual saves" Click="Manual_Click"/>
                     </StackPanel>
-                </Button>
-                <Button x:Name="ToolPlay" Style="{StaticResource XpToolButton}" Click="Play_Click" ToolTip="Sync and play">
-                    <StackPanel Orientation="Horizontal">
-                        <Path Data="M0,0 L10,6 L0,12 Z" Fill="{StaticResource XpTitle}" Margin="0,0,5,0" VerticalAlignment="Center"/>
-                        <TextBlock Text="Play" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
-                <Rectangle Width="1" Fill="{StaticResource XpFaceDark}" Margin="4,2"/>
-                <Button x:Name="ToolAuto" Style="{StaticResource XpToolButton}" Content="Autosaves" Click="Autosaves_Click"/>
-                <Button x:Name="ToolManual" Style="{StaticResource XpToolButton}" Content="Manual saves" Click="Manual_Click"/>
-                <Rectangle Width="1" Fill="{StaticResource XpFaceDark}" Margin="4,2"/>
-                <Button Style="{StaticResource XpToolButton}" Content="Sync now" Click="SyncNow_Click"/>
-                <Button Style="{StaticResource XpToolButton}" Content="Settings" Click="Settings_Click"/>
-                <Button Style="{StaticResource XpToolButton}" Content="About" Click="About_Click"/>
-            </StackPanel>
+                    <Rectangle Style="{StaticResource ToolSep}"/>
+                    <Button Style="{StaticResource XpToolButton}" Content="Sync now" Click="SyncNow_Click"/>
+                    <Button Style="{StaticResource XpToolButton}" Content="Settings" Click="Settings_Click"/>
+                    <Button Style="{StaticResource XpToolButton}" Content="About" Click="About_Click"/>
+                </WrapPanel>
+            </DockPanel>
         </Border>
 
         <!-- status bar -->
-        <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource XpFaceDark}" BorderThickness="0,1,0,0" Padding="6,3">
+        <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource XpFaceDark}" BorderThickness="0,1,0,0" Padding="6,3">
             <DockPanel>
-                <TextBlock x:Name="StatusRight" DockPanel.Dock="Right" Foreground="{StaticResource XpTextSoft}"/>
+                <TextBlock x:Name="StatusRight" DockPanel.Dock="Right" Foreground="{DynamicResource XpTextSoft}"/>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock x:Name="StatusLeft" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
                     <ProgressBar x:Name="StatusBusy" Style="{StaticResource XpBusyBar}" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
@@ -63,13 +193,13 @@
         </Border>
 
         <!-- task pane -->
-        <ScrollViewer DockPanel.Dock="Left" Width="220" VerticalScrollBarVisibility="Auto" Background="{StaticResource PaneBack}">
+        <ScrollViewer DockPanel.Dock="Left" Width="220" VerticalScrollBarVisibility="Auto" Background="{DynamicResource PaneBack}">
             <StackPanel Margin="12">
                 <!-- Game tasks -->
-                <Border Background="{StaticResource PaneGroupHead}" CornerRadius="4,4,0,0">
+                <Border Background="{DynamicResource PaneGroupHead}" CornerRadius="4,4,0,0">
                     <TextBlock Text="Game tasks" Style="{StaticResource PaneHeader}"/>
                 </Border>
-                <Border Background="{StaticResource PaneGroupBody}" Padding="10,6" Margin="0,0,0,12" BorderBrush="White" BorderThickness="1,0,1,1">
+                <Border Background="{DynamicResource PaneGroupBody}" Padding="10,6" Margin="0,0,0,12" BorderBrush="{DynamicResource PaneGroupBorder}" BorderThickness="1,0,1,1">
                     <StackPanel x:Name="GameTasks">
                         <Button x:Name="TaskPlay" Style="{StaticResource TaskLink}" Content="Play" FontWeight="Bold" Click="Play_Click"/>
                         <Button x:Name="TaskLocate" Style="{StaticResource TaskLink}" Content="Locate game on this PC" FontWeight="Bold" Click="Edit_Click" Visibility="Collapsed"/>
@@ -84,10 +214,10 @@
                 </Border>
 
                 <!-- Sync -->
-                <Border Background="{StaticResource PaneGroupHead}" CornerRadius="4,4,0,0">
+                <Border Background="{DynamicResource PaneGroupHead}" CornerRadius="4,4,0,0">
                     <TextBlock Text="Cloud sync" Style="{StaticResource PaneHeader}"/>
                 </Border>
-                <Border Background="{StaticResource PaneGroupBody}" Padding="10,6" Margin="0,0,0,12" BorderBrush="White" BorderThickness="1,0,1,1">
+                <Border Background="{DynamicResource PaneGroupBody}" Padding="10,6" Margin="0,0,0,12" BorderBrush="{DynamicResource PaneGroupBorder}" BorderThickness="1,0,1,1">
                     <StackPanel>
                         <TextBlock x:Name="AccountText" TextWrapping="Wrap" Margin="0,2,0,4"/>
                         <Button x:Name="SignInLink" Style="{StaticResource TaskLink}" Content="Sign in with Google" FontWeight="Bold" Click="SignIn_Click"/>
@@ -97,47 +227,38 @@
                 </Border>
 
                 <!-- Details -->
-                <Border Background="{StaticResource PaneGroupHead}" CornerRadius="4,4,0,0">
+                <Border Background="{DynamicResource PaneGroupHead}" CornerRadius="4,4,0,0">
                     <TextBlock Text="Details" Style="{StaticResource PaneHeader}"/>
                 </Border>
-                <Border Background="{StaticResource PaneGroupBody}" Padding="10,6" BorderBrush="White" BorderThickness="1,0,1,1">
-                    <TextBlock x:Name="DetailsText" TextWrapping="Wrap" ToolTipService.ShowDuration="20000"/>
+                <Border Background="{DynamicResource PaneGroupBody}" Padding="10,6" BorderBrush="{DynamicResource PaneGroupBorder}" BorderThickness="1,0,1,1">
+                    <StackPanel>
+                        <TextBlock x:Name="DetailsNone" Text="Select a game." TextWrapping="Wrap"/>
+                        <StackPanel x:Name="DetailsPanel" Visibility="Collapsed">
+                            <TextBlock x:Name="DetailsName" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                            <TextBlock Text="Game:" Foreground="{DynamicResource XpTextSoft}"/>
+                            <TextBlock x:Name="DetailsExe" Style="{StaticResource PathText}" MouseLeftButtonDown="DetailsExe_MouseDown"/>
+                            <TextBlock Text="Saves:" Foreground="{DynamicResource XpTextSoft}" Margin="0,6,0,0"/>
+                            <TextBlock x:Name="DetailsSaves" Style="{StaticResource PathText}" MouseLeftButtonDown="DetailsSaves_MouseDown"/>
+                            <TextBlock x:Name="DetailsCounts" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
                 </Border>
             </StackPanel>
         </ScrollViewer>
 
         <!-- games -->
-        <Grid Background="White">
-            <ListBox x:Name="GamesList" BorderThickness="0" SelectionChanged="Games_SelectionChanged"
+        <Grid Background="{DynamicResource XpLibrary}">
+            <ListBox x:Name="GamesList" BorderThickness="0" Background="{DynamicResource XpLibrary}"
+                     SelectionChanged="Games_SelectionChanged"
                      MouseDoubleClick="Games_DoubleClick" PreviewMouseRightButtonDown="Games_RightDown"
-                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                <ListBox.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <WrapPanel Margin="8"/>
-                    </ItemsPanelTemplate>
-                </ListBox.ItemsPanel>
-                <ListBox.ItemContainerStyle>
-                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
-                        <Setter Property="Width" Value="230"/>
-                        <Setter Property="Margin" Value="4"/>
-                        <Setter Property="Padding" Value="6"/>
-                    </Style>
-                </ListBox.ItemContainerStyle>
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <DockPanel>
-                            <Image Source="{Binding Icon}" Width="48" Height="48" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality"
-                                   Opacity="{Binding IconOpacity}"/>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="{Binding Name}" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
-                                <TextBlock Text="{Binding Status}" Opacity="0.75" TextTrimming="CharacterEllipsis"/>
-                                <TextBlock Text="{Binding Status2}" Opacity="0.75" TextTrimming="CharacterEllipsis"/>
-                            </StackPanel>
-                        </DockPanel>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
+                     PreviewMouseLeftButtonDown="Games_LeftDown" PreviewMouseMove="Games_MouseMove"
+                     AllowDrop="True" DragOver="Games_DragOver" Drop="Games_Drop" DragLeave="Games_DragLeave"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ItemsPanel="{StaticResource WrapPanelTemplate}"
+                     ItemContainerStyle="{StaticResource TilesItem}"
+                     ItemTemplate="{StaticResource TilesTemplate}">
                 <ListBox.ContextMenu>
-                    <ContextMenu>
+                    <ContextMenu x:Name="GameMenu">
                         <MenuItem Header="Play" FontWeight="Bold" Click="Play_Click"/>
                         <MenuItem Header="Autosaves" Click="Autosaves_Click"/>
                         <MenuItem Header="Manual saves" Click="Manual_Click"/>
@@ -152,12 +273,15 @@
                     </ContextMenu>
                 </ListBox.ContextMenu>
             </ListBox>
+            <!-- where a dragged game will land -->
+            <Canvas IsHitTestVisible="False">
+                <Rectangle x:Name="DropMarker" Width="3" Fill="{DynamicResource XpSelection}" Visibility="Collapsed"/>
+            </Canvas>
             <StackPanel x:Name="EmptyHint" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
-                <TextBlock Text="No games yet" FontSize="16" FontWeight="Bold" Foreground="{StaticResource XpGroupHeader}" HorizontalAlignment="Center"/>
+                <TextBlock Text="No games yet" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource XpGroupHeader}" HorizontalAlignment="Center"/>
                 <TextBlock Text="Click &quot;Add game&quot; and pick the game's .exe to get started." Margin="0,6,0,12" HorizontalAlignment="Center"/>
                 <Button Content="Add game" HorizontalAlignment="Center" Click="Add_Click" MinWidth="100"/>
             </StackPanel>
         </Grid>
     </DockPanel>
 </ui:XpWindow>
-

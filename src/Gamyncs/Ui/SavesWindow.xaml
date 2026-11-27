@@ -9,7 +9,7 @@
             <Image x:Name="GameIcon" Width="32" Height="32" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality"/>
             <StackPanel VerticalAlignment="Center">
                 <TextBlock x:Name="Heading" Style="{StaticResource XpHeading}" FontSize="14"/>
-                <TextBlock x:Name="SubHeading" Foreground="{StaticResource XpTextSoft}" TextWrapping="Wrap"/>
+                <TextBlock x:Name="SubHeading" Foreground="{DynamicResource XpTextSoft}" TextWrapping="Wrap"/>
             </StackPanel>
         </DockPanel>
 
@@ -24,7 +24,7 @@
         </DockPanel>
 
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0">
-            <TextBlock x:Name="Status" Foreground="{StaticResource XpTextSoft}" VerticalAlignment="Center"/>
+            <TextBlock x:Name="Status" Foreground="{DynamicResource XpTextSoft}" VerticalAlignment="Center"/>
             <ProgressBar x:Name="StatusBusy" Style="{StaticResource XpBusyBar}" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
         </StackPanel>
 
@@ -36,11 +36,11 @@
                 <ColumnDefinition Width="130"/>
                 <ColumnDefinition Width="70"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Text="#" Foreground="{StaticResource XpTextSoft}"/>
-            <TextBlock Grid.Column="1" Text="Save" Foreground="{StaticResource XpTextSoft}"/>
-            <TextBlock Grid.Column="2" Text="Device" Foreground="{StaticResource XpTextSoft}"/>
-            <TextBlock Grid.Column="3" Text="Date" Foreground="{StaticResource XpTextSoft}"/>
-            <TextBlock Grid.Column="4" Text="Size" Foreground="{StaticResource XpTextSoft}" HorizontalAlignment="Right"/>
+            <TextBlock Text="#" Foreground="{DynamicResource XpTextSoft}"/>
+            <TextBlock Grid.Column="1" Text="Save" Foreground="{DynamicResource XpTextSoft}"/>
+            <TextBlock Grid.Column="2" Text="Device" Foreground="{DynamicResource XpTextSoft}"/>
+            <TextBlock Grid.Column="3" Text="Date" Foreground="{DynamicResource XpTextSoft}"/>
+            <TextBlock Grid.Column="4" Text="Size" Foreground="{DynamicResource XpTextSoft}" HorizontalAlignment="Right"/>
         </Grid>
 
         <ListBox x:Name="Rows" SelectionChanged="Rows_SelectionChanged" MouseDoubleClick="Rows_DoubleClick"
@@ -59,7 +59,7 @@
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
                             <TextBlock Text="{Binding Title}" FontWeight="{Binding Weight}" TextTrimming="CharacterEllipsis"
                                        Opacity="{Binding TextOpacity}"/>
-                            <Border Background="{StaticResource XpBadge}" CornerRadius="2" Margin="6,0,0,0" VerticalAlignment="Center"
+                            <Border Background="{DynamicResource XpBadge}" CornerRadius="2" Margin="6,0,0,0" VerticalAlignment="Center"
                                     Visibility="{Binding IsLatest, Converter={StaticResource BoolToVis}}">
                                 <TextBlock Text="Latest" Style="{StaticResource XpBadgeText}"/>
                             </Border>

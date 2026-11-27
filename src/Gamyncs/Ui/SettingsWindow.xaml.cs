@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
 using Gamyncs.Core;
@@ -18,7 +18,21 @@ public partial class SettingsWindow : XpWindow
         CountdownBox.Text = cfg.CountdownSeconds.ToString();
         PickerBox.IsChecked = cfg.Games.Count == 0 || cfg.Games.Any(g => g.AskBeforeLaunch);
         DataBox.Text = AppPaths.Root;
+
+        _themeWas = ThemeService.Current;
+        foreach (var (id, name) in ThemeService.All)
+        {
+            var rb = new System.Windows.Controls.RadioButton
+            {
+                Content = name, GroupName = "theme", IsChecked = id == _themeWas, Margin = new Thickness(0, 2, 16, 4), Tag = id,
+            };
+            rb.Checked += (_, _) => ThemeService.Apply(id); // live preview
+            ThemePanel.Children.Add(rb);
+        }
+        Closed += (_, _) => { if (DialogResult != true && ThemeService.Current != _themeWas) ThemeService.Apply(_themeWas); };
     }
+
+    private readonly string _themeWas;
 
     private void Countdown_Wheel(object sender, MouseWheelEventArgs e)
     {
@@ -47,6 +61,7 @@ public partial class SettingsWindow : XpWindow
         cfg.StartWithWindows = autostart;
         cfg.CloseToTray = CloseToTrayBox.IsChecked == true;
         TrayHost.Current?.SetVisible(cfg.ShowsTrayIcon);
+        cfg.Theme = ThemeService.Current;
         Config.Save();
         DialogResult = true;
     }

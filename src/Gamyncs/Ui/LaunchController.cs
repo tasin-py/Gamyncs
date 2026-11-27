@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using Gamyncs.Core;
 using Gamyncs.Services;
 
@@ -129,6 +129,8 @@ public static class LaunchController
             return;
         }
 
+        game.LastPlayedUtc = DateTime.UtcNow;
+        Config.Save();
         if (owner != null) owner.WindowState = WindowState.Minimized;
         Native.TrimMemory(); // stay tiny while you play
         Log.Write($"[{game.Name}] started");
