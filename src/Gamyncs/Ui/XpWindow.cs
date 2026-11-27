@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -212,7 +212,8 @@ public sealed class XpProgress : XpWindow
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Topmost = true;
         _text = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10) };
-        _bar = new ProgressBar { IsIndeterminate = true };
+        _bar = new ProgressBar();
+        _bar.SetResourceReference(StyleProperty, "XpBusyBarWide");
         var stack = new StackPanel { Margin = new Thickness(16) };
         stack.Children.Add(_text);
         stack.Children.Add(_bar);

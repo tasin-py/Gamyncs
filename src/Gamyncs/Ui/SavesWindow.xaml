@@ -23,7 +23,10 @@
                 <Button x:Name="RefreshButton" DockPanel.Dock="Right" Content="Refresh" Click="Refresh_Click" Margin="0,0,6,0" ToolTip="Check Google Drive again and reload the list (F5)"/>
         </DockPanel>
 
-        <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Margin="0,6,0,0" Foreground="{StaticResource XpTextSoft}"/>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0">
+            <TextBlock x:Name="Status" Foreground="{StaticResource XpTextSoft}" VerticalAlignment="Center"/>
+            <ProgressBar x:Name="StatusBusy" Style="{StaticResource XpBusyBar}" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+        </StackPanel>
 
         <Grid DockPanel.Dock="Top" Margin="6,0,6,3">
             <Grid.ColumnDefinitions>

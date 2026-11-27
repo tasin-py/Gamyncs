@@ -424,6 +424,94 @@
         <Setter Property="BorderThickness" Value="1"/>
     </Style>
 
+    <!-- Busy bar: XP-style green blocks sliding through a small frame. Shown next to "Syncing…".
+         The animation runs only while the bar is visible, so it costs nothing when hidden. -->
+    <Style x:Key="XpBusyBar" TargetType="ProgressBar">
+        <Setter Property="Width" Value="90"/>
+        <Setter Property="Height" Value="10"/>
+        <Setter Property="IsIndeterminate" Value="True"/>
+        <Setter Property="IsHitTestVisible" Value="False"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Border x:Name="Frame" Background="White" BorderBrush="#7A8CA8" BorderThickness="1" CornerRadius="2"
+                            Padding="1" ClipToBounds="True">
+                        <Canvas ClipToBounds="True">
+                            <StackPanel x:Name="Blocks" Orientation="Horizontal"
+                                        Height="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=Canvas}}">
+                                <StackPanel.RenderTransform>
+                                    <TranslateTransform x:Name="Slide" X="-30"/>
+                                </StackPanel.RenderTransform>
+                                <Rectangle Width="6" Margin="0,0,2,0" Fill="{StaticResource XpGreen}"/>
+                                <Rectangle Width="6" Margin="0,0,2,0" Fill="{StaticResource XpGreen}"/>
+                                <Rectangle Width="6" Fill="{StaticResource XpGreen}"/>
+                            </StackPanel>
+                        </Canvas>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsVisible" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard x:Name="Run">
+                                    <Storyboard Timeline.DesiredFrameRate="30">
+                                        <DoubleAnimation Storyboard.TargetName="Slide" Storyboard.TargetProperty="X"
+                                                         From="-24" To="100" Duration="0:0:1.4" RepeatBehavior="Forever"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <StopStoryboard BeginStoryboardName="Run"/>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="XpBusyBarWide" TargetType="ProgressBar">
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="Height" Value="14"/>
+        <Setter Property="IsIndeterminate" Value="True"/>
+        <Setter Property="IsHitTestVisible" Value="False"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Border x:Name="Frame" Background="White" BorderBrush="#7A8CA8" BorderThickness="1" CornerRadius="2"
+                            Padding="1" ClipToBounds="True">
+                        <Canvas ClipToBounds="True">
+                            <StackPanel x:Name="Blocks" Orientation="Horizontal"
+                                        Height="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=Canvas}}">
+                                <StackPanel.RenderTransform>
+                                    <TranslateTransform x:Name="Slide" X="-30"/>
+                                </StackPanel.RenderTransform>
+                                <Rectangle Width="9" Margin="0,0,2,0" Fill="{StaticResource XpGreen}"/>
+                                <Rectangle Width="9" Margin="0,0,2,0" Fill="{StaticResource XpGreen}"/>
+                                <Rectangle Width="9" Fill="{StaticResource XpGreen}"/>
+                            </StackPanel>
+                        </Canvas>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsVisible" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard x:Name="Run">
+                                    <Storyboard Timeline.DesiredFrameRate="30">
+                                        <DoubleAnimation Storyboard.TargetName="Slide" Storyboard.TargetProperty="X"
+                                                         From="-33" To="300" Duration="0:0:2" RepeatBehavior="Forever"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <StopStoryboard BeginStoryboardName="Run"/>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style TargetType="ToolTip">
         <Setter Property="Background" Value="{StaticResource XpWarnBack}"/>
         <Setter Property="BorderBrush" Value="Black"/>

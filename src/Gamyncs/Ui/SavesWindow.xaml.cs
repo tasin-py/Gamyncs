@@ -58,6 +58,9 @@ public partial class SavesWindow : XpWindow
 
     private bool _refreshing;
 
+    /// <summary>Shows the small loading bar beside the status text while Gamyncs syncs.</summary>
+    private void Busy(bool on) => StatusBusy.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+
     private async void Refresh_Click(object sender, RoutedEventArgs e)
     {
         if (_refreshing) return;
@@ -80,8 +83,10 @@ public partial class SavesWindow : XpWindow
         if (syncFirst && Sync.Enabled)
         {
             Status.Text = "Syncing…";
+            Busy(true);
             try { await Sync.SyncGameAsync(_game.Id); Status.Text = ""; }
             catch (Exception ex) { Status.Text = "Offline - showing saves on this PC. (" + ex.Message + ")"; }
+            finally { Busy(false); }
         }
         else if (!Sync.Enabled) Status.Text = "Not signed in to Google - saves are only on this PC.";
 
@@ -137,20 +142,23 @@ public partial class SavesWindow : XpWindow
         var label = XpDialog.Input(this, "Name this save", "Optional name (e.g. \"Before final mission\"):", "");
         if (label == null) return;
         Status.Text = "Saving…";
+        Busy(true);
         try
         {
             await Task.Run(() => SlotService.Capture(_game, SlotKind.Manual, label, replaceId));
             if (Sync.Enabled)
             {
                 Status.Text = "Syncing…";
-                try { await Sync.SyncGameAsync(_game.Id); Status.Text = "Uploaded."; }
+                try { await Sync.SyncGameAsync(_game.Id); Status.Text = "Synced."; }
                 catch (Exception ex) { Status.Text = "Saved on this PC; upload will retry later. (" + ex.Message + ")"; }
             }
             else Status.Text = "Saved on this PC.";
+            Busy(false);
             await RefreshAsync(false);
         }
         catch (Exception ex)
         {
+            Busy(false);
             Status.Text = "";
             XpDialog.Error(this, "Upload current save", ex.Message);
         }

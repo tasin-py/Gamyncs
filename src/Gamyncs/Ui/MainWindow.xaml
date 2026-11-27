@@ -1,4 +1,4 @@
-﻿<ui:XpWindow x:Class="Gamyncs.Ui.MainWindow"
+<ui:XpWindow x:Class="Gamyncs.Ui.MainWindow"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="clr-namespace:Gamyncs.Ui"
@@ -55,7 +55,10 @@
         <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource XpFaceDark}" BorderThickness="0,1,0,0" Padding="6,3">
             <DockPanel>
                 <TextBlock x:Name="StatusRight" DockPanel.Dock="Right" Foreground="{StaticResource XpTextSoft}"/>
-                <TextBlock x:Name="StatusLeft" TextTrimming="CharacterEllipsis"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="StatusLeft" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                    <ProgressBar x:Name="StatusBusy" Style="{StaticResource XpBusyBar}" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                </StackPanel>
             </DockPanel>
         </Border>
 

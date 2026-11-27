@@ -115,10 +115,14 @@ public partial class MainWindow : XpWindow
         return parts.Length <= 2 ? p : "…\\" + string.Join("\\", parts[^2..]);
     }
 
+    private int _syncs;
+
     private async Task SyncLibraryAsync(bool quiet)
     {
         if (!Sync.Enabled) return;
         StatusLeft.Text = "Syncing…";
+        _syncs++;
+        StatusBusy.Visibility = Visibility.Visible;
         try
         {
             await Sync.SyncLibraryAsync();
@@ -128,6 +132,11 @@ public partial class MainWindow : XpWindow
         {
             Log.Write("Library sync: " + ex.Message);
             if (!quiet) XpDialog.Error(this, "Sync", "Couldn't sync with Google Drive: " + ex.Message);
+        }
+        finally
+        {
+            // Several syncs can overlap (sign-in, Sync now, after editing a game); hide the bar after the last.
+            if (--_syncs == 0) StatusBusy.Visibility = Visibility.Collapsed;
         }
         // Games added on another PC are not searched for: a guess can pick the wrong program
         // (many games ship a "Launcher.exe"). The user picks the exe the first time they play.
