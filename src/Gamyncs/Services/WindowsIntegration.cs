@@ -44,6 +44,100 @@ public static class IconService
         catch { return false; }
     }
 
+    /// <summary>
+    /// Writes the game's icon as a Windows .ico (shortcuts can't use a PNG) and returns its path,
+    /// or null if the game has no icon. The file name carries a hash of the image, so Explorer's
+    /// icon cache can't keep showing an older icon after the user changes it.
+    /// </summary>
+    public static string? IcoFor(string gameId)
+    {
+        var png = AppPaths.IconFile(gameId);
+        if (!File.Exists(png)) return null;
+        try
+        {
+            var bytes = File.ReadAllBytes(png);
+            var name = "icon-" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes))[..10].ToLowerInvariant() + ".ico";
+            var dir = AppPaths.GameDir(gameId);
+            var ico = Path.Combine(dir, name);
+            if (!File.Exists(ico))
+            {
+                var src = LoadBitmap(png);
+                if (src == null) return null;
+                WriteIco(src, ico);
+            }
+            foreach (var old in Directory.GetFiles(dir, "icon-*.ico"))
+                if (!old.Equals(ico, StringComparison.OrdinalIgnoreCase)) try { File.Delete(old); } catch { }
+            return ico;
+        }
+        catch (Exception ex) { Log.Write("Icon .ico: " + ex.Message); return null; }
+    }
+
+    /// <summary>An .ico with PNG frames at the sizes Explorer uses (16 to 256 px), image centered on a square.</summary>
+    private static void WriteIco(BitmapSource src, string path)
+    {
+        var sizes = new[] { 16, 24, 32, 48, 64, 256 };
+        var frames = new List<byte[]>();
+        foreach (var s in sizes)
+        {
+            double scale = Math.Min((double)s / src.PixelWidth, (double)s / src.PixelHeight);
+            double w = src.PixelWidth * scale, h = src.PixelHeight * scale;
+            var dv = new System.Windows.Media.DrawingVisual();
+            System.Windows.Media.RenderOptions.SetBitmapScalingMode(dv, System.Windows.Media.BitmapScalingMode.HighQuality);
+            using (var dc = dv.RenderOpen())
+                dc.DrawImage(src, new Rect((s - w) / 2, (s - h) / 2, w, h));
+            var rtb = new RenderTargetBitmap(s, s, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
+            rtb.Render(dv);
+            frames.Add(s >= 256 ? PngBytes(rtb) : DibBytes(rtb));
+        }
+
+        var tmp = path + ".tmp";
+        using (var fs = File.Create(tmp))
+        using (var bw = new BinaryWriter(fs))
+        {
+            bw.Write((short)0); bw.Write((short)1); bw.Write((short)frames.Count); // ICONDIR
+            int offset = 6 + 16 * frames.Count;
+            for (int i = 0; i < frames.Count; i++)                                 // ICONDIRENTRY
+            {
+                bw.Write((byte)(sizes[i] >= 256 ? 0 : sizes[i]));
+                bw.Write((byte)(sizes[i] >= 256 ? 0 : sizes[i]));
+                bw.Write((byte)0); bw.Write((byte)0);
+                bw.Write((short)1); bw.Write((short)32);
+                bw.Write(frames[i].Length); bw.Write(offset);
+                offset += frames[i].Length;
+            }
+            foreach (var f in frames) bw.Write(f);
+        }
+        File.Move(tmp, path, true);
+    }
+
+    private static byte[] PngBytes(BitmapSource src)
+    {
+        var enc = new PngBitmapEncoder();
+        enc.Frames.Add(BitmapFrame.Create(src));
+        using var ms = new MemoryStream();
+        enc.Save(ms);
+        return ms.ToArray();
+    }
+
+    /// <summary>A classic 32-bit icon frame (BITMAPINFOHEADER + bottom-up BGRA + empty AND mask), read by every Windows API.</summary>
+    private static byte[] DibBytes(BitmapSource src)
+    {
+        int s = src.PixelWidth;
+        var conv = new FormatConvertedBitmap(src, System.Windows.Media.PixelFormats.Bgra32, null, 0);
+        var px = new byte[s * s * 4];
+        conv.CopyPixels(px, s * 4, 0);
+        int maskStride = ((s + 31) / 32) * 4;
+        using var ms = new MemoryStream();
+        using var bw = new BinaryWriter(ms);
+        bw.Write(40); bw.Write(s); bw.Write(s * 2);          // header size, width, height (XOR + AND)
+        bw.Write((short)1); bw.Write((short)32); bw.Write(0); // planes, bpp, BI_RGB
+        bw.Write(s * s * 4 + maskStride * s); bw.Write(0); bw.Write(0); bw.Write(0); bw.Write(0);
+        for (int y = s - 1; y >= 0; y--) bw.Write(px, y * s * 4, s * 4);
+        bw.Write(new byte[maskStride * s]);
+        bw.Flush();
+        return ms.ToArray();
+    }
+
     private static void SavePng(BitmapSource src, string path)
     {
         var enc = new PngBitmapEncoder();
@@ -98,9 +192,25 @@ public static class ShortcutService
         CreateLink(AppDesktopPath, "", "Sync your game saves across PCs", AppPaths.ExePath + ",0");
 
     /// <summary>Creates a shortcut that opens the game through Gamyncs (sync first, then launch).</summary>
-    private static void Create(GameEntry g, string lnkPath) =>
-        CreateLink(lnkPath, $"--launch {g.Id}", $"Play {g.Name} (saves synced by Gamyncs)",
-            g.IsLocated ? g.ExePath + ",0" : AppPaths.ExePath + ",0");
+    private static void Create(GameEntry g, string lnkPath)
+    {
+        // The game's icon as shown in Gamyncs (custom or from its exe); else the exe; else Gamyncs.
+        var icon = IconService.IcoFor(g.Id) is { } ico ? ico + ",0"
+                 : g.IsLocated ? g.ExePath + ",0" : AppPaths.ExePath + ",0";
+        CreateLink(lnkPath, $"--launch {g.Id}", $"Play {g.Name} (saves synced by Gamyncs)", icon);
+        Native.SHChangeNotify(0x08000000 /* SHCNE_ASSOCCHANGED */, 0, IntPtr.Zero, IntPtr.Zero);
+    }
+
+    /// <summary>Re-creates the game's existing shortcuts, e.g. after its icon changed.</summary>
+    public static void Refresh(GameEntry g)
+    {
+        try
+        {
+            if (File.Exists(DesktopPath(g))) CreateDesktop(g);
+            if (File.Exists(StartMenuPath(g))) CreateStartMenu(g);
+        }
+        catch (Exception ex) { Log.Write("Shortcut refresh: " + ex.Message); }
+    }
 
     private static void CreateLink(string lnkPath, string args, string description, string icon)
     {

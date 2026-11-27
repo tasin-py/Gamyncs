@@ -16,6 +16,10 @@ internal static class Native
     [DllImport("user32.dll")]
     public static extern bool DestroyIcon(IntPtr hIcon);
 
+    /// <summary>Tells Explorer to redraw icons (after a shortcut's icon changed).</summary>
+    [DllImport("shell32.dll")]
+    public static extern void SHChangeNotify(int eventId, uint flags, IntPtr item1, IntPtr item2);
+
     [DllImport("kernel32.dll")]
     public static extern bool SetProcessWorkingSetSize(IntPtr proc, IntPtr min, IntPtr max);
 

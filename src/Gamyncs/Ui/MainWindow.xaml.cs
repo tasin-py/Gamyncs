@@ -571,7 +571,7 @@ public partial class MainWindow : XpWindow
         if (Selected is not { } g) return;
         var dlg = new OpenFileDialog { Title = "Choose an icon (exe, ico or image)", Filter = "Icons and images|*.exe;*.ico;*.png;*.jpg;*.jpeg;*.bmp|All files|*.*" };
         if (dlg.ShowDialog(this) != true) return;
-        if (IconService.SetCustom(dlg.FileName, AppPaths.IconFile(g.Id))) Refresh();
+        if (IconService.SetCustom(dlg.FileName, AppPaths.IconFile(g.Id))) { ShortcutService.Refresh(g); Refresh(); }
         else XpDialog.Error(this, "Change icon", "Couldn't read an icon from that file.");
     }
 

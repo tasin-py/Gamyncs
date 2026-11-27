@@ -127,6 +127,9 @@ public sealed class AppConfig
     /// <summary>Size of the games in the library: Small, Medium, Large or Huge.</summary>
     public string TileSize { get; set; } = "Medium";
 
+    /// <summary>Bumped when shortcut icons need re-creating (1 = shortcuts use the game's own icon).</summary>
+    public int ShortcutIconsVersion { get; set; }
+
     /// <summary>Colour theme: Classic, Light, Dark, Black or Midnight.</summary>
     public string Theme { get; set; } = "Classic";
 

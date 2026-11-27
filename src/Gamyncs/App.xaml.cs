@@ -80,6 +80,13 @@ public partial class App : Application
             ListenForShowRequests();
 
             ApplyDefaultAutostart();
+            if (Config.Current.ShortcutIconsVersion < 1)
+            {
+                // Shortcuts made before 1.1.3 used the exe's icon; give them the game's icon (custom or not).
+                foreach (var g in Config.Current.Games) ShortcutService.Refresh(g);
+                Config.Current.ShortcutIconsVersion = 1;
+                Config.Save();
+            }
             StartedInTray = args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase));
             _tray = new TrayHost(ShowMain, ExitApp);
             if (StartedInTray)
