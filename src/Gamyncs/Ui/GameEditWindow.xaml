@@ -52,15 +52,23 @@
                         BorderThickness="1" Padding="6" Visibility="Collapsed">
                     <StackPanel>
                         <TextBlock x:Name="FoundTitle" FontWeight="Bold" Margin="0,0,0,4"/>
-                        <ListBox x:Name="Candidates" MaxHeight="120" BorderThickness="0" MouseDoubleClick="UseCandidate_Click">
+                        <ListBox x:Name="Candidates" MaxHeight="120" BorderThickness="0" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" MouseDoubleClick="UseCandidate_Click">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding Path}" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
-                                        <TextBlock Opacity="0.75">
-                                            <Run Text="{Binding Reason, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding FileCount, Mode=OneWay}"/><Run Text=" files"/>
-                                        </TextBlock>
-                                    </StackPanel>
+                                    <DockPanel LastChildFill="True">
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                                            <Button Content="Open" MinWidth="0" MinHeight="0" Padding="8,1" Margin="0,0,4,0"
+                                                    Click="OpenCandidate_Click" ToolTip="Open this folder in File Explorer"/>
+                                            <Button Content="Copy path" MinWidth="0" MinHeight="0" Padding="8,1"
+                                                    Click="CopyCandidate_Click" ToolTip="Copy this folder's path to the clipboard"/>
+                                        </StackPanel>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Path}" FontWeight="Bold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}"/>
+                                            <TextBlock Opacity="0.75" TextTrimming="CharacterEllipsis">
+                                                <Run Text="{Binding Reason, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding FileCount, Mode=OneWay}"/><Run Text=" files · "/><Run Text="{Binding SizeText, Mode=OneWay}"/>
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </DockPanel>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>

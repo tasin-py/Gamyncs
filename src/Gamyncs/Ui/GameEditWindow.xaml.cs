@@ -125,18 +125,55 @@ public partial class GameEditWindow : XpWindow
     {
         if (list.Count == 0) { FoundPanel.Visibility = Visibility.Collapsed; return; }
         FoundTitle.Text = title ?? "";
-        Candidates.ItemsSource = list;
+        Candidates.ItemsSource = list.Select(c => new CandidateRow(c)).ToList();
         Candidates.SelectedIndex = 0;
         FoundPanel.Visibility = Visibility.Visible;
     }
 
     private void UseCandidate_Click(object sender, RoutedEventArgs e)
     {
-        if (Candidates.SelectedItem is SaveCandidate c)
+        if (Candidates.SelectedItem is CandidateRow c)
         {
             SaveBox.Text = c.Path;
             FoundPanel.Visibility = Visibility.Collapsed;
         }
+    }
+
+    private static CandidateRow? RowOf(object sender) => (sender as FrameworkElement)?.DataContext as CandidateRow;
+
+    private void OpenCandidate_Click(object sender, RoutedEventArgs e)
+    {
+        if (RowOf(sender) is not { } r) return;
+        if (!Directory.Exists(r.Path)) { XpDialog.Info(this, "Open folder", "This folder doesn't exist anymore."); return; }
+        Process.Start(new ProcessStartInfo("explorer.exe", $"\"{r.Path}\"") { UseShellExecute = true });
+    }
+
+    private void CopyCandidate_Click(object sender, RoutedEventArgs e)
+    {
+        if (RowOf(sender) is not { } r || sender is not Button b) return;
+        try { Clipboard.SetText(r.Path); }
+        catch { XpDialog.Info(this, "Copy path", "Couldn't reach the clipboard. Try again."); return; }
+        b.Content = "Copied";
+        var t = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(1.5) };
+        t.Tick += (_, _) => { t.Stop(); b.Content = "Copy path"; };
+        t.Start();
+    }
+
+    /// <summary>One row in the found save folders list, with the folder's total size.</summary>
+    private sealed class CandidateRow
+    {
+        public CandidateRow(SaveCandidate c)
+        {
+            Path = c.Path; Reason = c.Reason; FileCount = c.FileCount;
+            // Whole folder, subfolders included, so the count and size describe the same files.
+            long size = 0;
+            try { (size, var count) = SaveArchiver.Measure(c.Path); if (count > 0) FileCount = count; } catch { }
+            SizeText = Fmt.Size(size);
+        }
+        public string Path { get; }
+        public string Reason { get; }
+        public int FileCount { get; }
+        public string SizeText { get; }
     }
 
     private void FindPlaying_Click(object sender, RoutedEventArgs e)
